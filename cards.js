@@ -276,15 +276,18 @@
       }, { threshold: 0.35 });
       io.observe(v);
     })();
-    /* Where We Rest card: the sculpture loop plays only while the card is on screen */
+    /* Where We Rest card: the real sculpture and the 3D garden loop only while the card is on screen */
     (function () {
-      var v = document.querySelector('.wwr-stage__video');
-      if (!v || !('IntersectionObserver' in window)) return;
+      var stage = document.querySelector('.wwr-stage');
+      if (!stage || !('IntersectionObserver' in window)) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var vids = stage.querySelectorAll('.wwr-stage__video');
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-          else v.pause();
+          Array.prototype.forEach.call(vids, function (v) {
+            if (e.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+            else v.pause();
+          });
         });
-      }, { threshold: 0.35 }).observe(v.parentNode);
+      }, { threshold: 0.35 }).observe(stage);
     })();

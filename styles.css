@@ -1417,44 +1417,53 @@ ul  { list-style: none; }
 }
 
 /* Where We Rest: soft sage glass, a light tint of the case study's garden green.
-   The stage is the live 3D garden, with the real sculpture playing in a frame on top. */
+   The stage is her laser-cut files, every house laid flat, with two frames on top:
+   the real sculpture on the left and the 3D garden on the right, staggered. */
 .case-card--wwr {
   background: rgba(219, 230, 216, 0.55);
 }
 .case-card--wwr .wwr-stage {
-  display: grid;
-  place-items: center;
   isolation: isolate;
-  background: #1f2b22 url("WhereWeRest/feature/live-arrival.webp") center / cover no-repeat;
+  background: #1f2b22 url("WhereWeRest/card/wwr-cut-sheets.webp") center / cover no-repeat;
 }
 .wwr-stage::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(ellipse 58% 70% at 50% 50%, rgba(20, 30, 23, 0.45) 0%, rgba(20, 30, 23, 0.15) 65%, rgba(20, 30, 23, 0) 100%);
+  background: radial-gradient(ellipse 62% 72% at 50% 50%, rgba(20, 30, 23, 0.62) 0%, rgba(20, 30, 23, 0.3) 70%, rgba(20, 30, 23, 0.18) 100%);
   pointer-events: none;
 }
 .case-card--wwr .wwr-stage__video {
   position: absolute;
   z-index: 2;
-  top: 7%;
-  bottom: 7%;
-  left: 0;
-  right: 0;
-  margin: auto;
+  left: 50%;
   width: auto;
-  height: 86%;
+  height: 78%;
   aspect-ratio: 9 / 16;
   object-fit: cover;
   border-radius: 14px;
   box-shadow: 0 0 0 1px rgba(240, 191, 196, 0.45), 0 24px 50px -16px rgba(6, 12, 8, 0.75);
+}
+/* the side offset uses `translate`, not `transform`, so the card's hover zoom
+   (transform: scale) adds to it instead of pulling both frames to the middle */
+.case-card--wwr .wwr-stage__video--real {
+  top: 7%;
+  translate: calc(-100% - 10px) 0;
+}
+.case-card--wwr .wwr-stage__video--3d {
+  bottom: 7%;
+  translate: 10px 0;
 }
 @media (max-width: 900px) {
   .case-card--wwr .case-card__img { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 600px) {
   .case-card--wwr .case-card__img { aspect-ratio: 1 / 1; }
+  /* smaller frames on a phone, so the cut sheets still show around them */
+  .case-card--wwr .wwr-stage__video { height: 68%; border-radius: 11px; }
+  .case-card--wwr .wwr-stage__video--real { top: 12%; translate: calc(-100% - 7px) 0; }
+  .case-card--wwr .wwr-stage__video--3d { bottom: 12%; translate: 7px 0; }
 }
 @media (min-width: 901px) {
   .case-card--wwr .case-pill { padding: 0 13px; }
