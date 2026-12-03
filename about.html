@@ -49,15 +49,6 @@
       transition: padding-top var(--bar-slide);
     }
     @media (prefers-reduced-motion: reduce) { .about-hero { transition: none; } }
-    .about-hero__label {
-      font-family: var(--font-franklin-medium);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(0,0,0,0.55);
-      margin-bottom: 28px;
-    }
     .about-hero__title {
       font-family: var(--font-instrument);
       font-style: italic;
@@ -69,6 +60,34 @@
       margin-bottom: 32px;
       max-width: 16ch;
     }
+    /* The title types itself out, letter by letter behind a caret, like the case studies' questions.
+       Letters only start hidden once the script has run, so without it the title just shows. */
+    .about-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .about-hero__title .w { display: inline-block; white-space: nowrap; }
+    .about-hero__title .c { position: relative; }
+    .about-hero__title.is-ready .c { opacity: 0; }
+    .about-hero__title.is-ready .c.on { opacity: 1; transition: opacity 90ms linear; }
+    .about-caret {
+      position: absolute;
+      right: -0.1em;
+      top: 0.16em;
+      bottom: 0.08em;
+      width: 0.05em;
+      border-radius: 1px;
+      background: var(--brown);
+      box-shadow: 0 0 10px rgba(226, 160, 120, 0.7);
+      transform: skewX(-9deg);   /* leans with the italic */
+      animation: about-blink 1s steps(1) infinite;
+    }
+    .about-caret.is-out { opacity: 0; transition: opacity 0.6s ease; animation: none; }
+    @keyframes about-blink { 50% { opacity: 0; } }
     .about-hero__sub {
       font-family: var(--font-source);
       font-size: clamp(18px, 1.6vw, 22px);
@@ -82,7 +101,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
       gap: clamp(32px, 6vw, 96px);
-      align-items: end;
+      align-items: start;   /* the title lines up with the top of the photo */
     }
     .about-photo {
       margin: 0;
@@ -177,6 +196,398 @@
       border-top: 1px solid rgba(0,0,0,0.12);
     }
 
+    /* ── Beyond the Screen: two sets she co-designed with other Chicago artists and
+       her Art Cards table. Each set's photos sit in one strip at one height (each
+       photo's share of the row is its aspect ratio, --r); tap any to see it up close. ── */
+    .about-beyond { padding-top: clamp(16px, 3vw, 40px); }
+    .about-beyond__head { margin-bottom: clamp(48px, 6vw, 80px); }
+    .about-beyond__head .about-section__heading { margin-bottom: 24px; }
+    .about-piece + .about-piece { margin-top: clamp(64px, 8vw, 112px); }
+    .about-piece__text {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px clamp(24px, 4vw, 64px);
+      align-items: end;
+      margin-bottom: clamp(20px, 2.4vw, 32px);
+    }
+    .about-piece__title {
+      font-family: var(--font-instrument);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--black);
+    }
+    .about-piece__meta {
+      margin-top: 10px;
+      font-family: var(--font-franklin-medium);
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.55);
+    }
+    .about-piece__meta span { white-space: nowrap; }
+    .about-piece__copy {
+      font-family: var(--font-source);
+      font-size: clamp(17px, 1.4vw, 20px);
+      line-height: 1.6;
+      color: rgba(0,0,0,0.82);
+      max-width: 46ch;
+    }
+    .about-strip { display: flex; gap: clamp(10px, 1.4vw, 18px); }
+    .about-shot { margin: 0; flex: var(--r) 1 0; min-width: 0; }
+    .about-shot__frame {
+      display: block;
+      width: 100%;
+      aspect-ratio: var(--r);
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #e6d9bb;
+      box-shadow: 0 30px 60px -30px rgba(39, 15, 5, 0.35);
+      cursor: zoom-in;
+    }
+    .about-shot__frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out);
+    }
+    .about-shot__frame:hover img { transform: scale(1.025); }
+    .about-shot__frame:focus-visible { outline: 2px solid var(--brown); outline-offset: 4px; }
+    .about-shot__cap {
+      margin-top: 10px;
+      font-family: var(--font-franklin);
+      font-size: 13px;
+      line-height: 1.4;
+      color: rgba(0,0,0,0.55);
+    }
+    .about-piece__copy p + p { margin-top: 0.8em; }
+    .about-piece__copy a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(39, 15, 5, 0.35);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      transition: text-decoration-color 0.2s ease;
+    }
+    .about-piece__copy a:hover { text-decoration-color: var(--brown); }
+    @media (max-width: 760px) {
+      .about-piece__text { grid-template-columns: 1fr; align-items: start; }
+      .about-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .about-strip .about-shot:first-child { grid-column: 1 / -1; }
+      .about-strip .about-shot:not(:first-child) .about-shot__frame { aspect-ratio: 3 / 4; }
+      /* a pair stacks, each photo whole */
+      .about-strip--two { grid-template-columns: 1fr; gap: 20px; }
+      .about-strip--two .about-shot:not(:first-child) .about-shot__frame { aspect-ratio: var(--r); }
+      .about-piece__meta span { white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) { .about-shot__frame img { transition: none; } }
+
+    /* Viewer: a full-screen look at one photo; arrows step through its set */
+    .pg-viewer {
+      width: 100vw;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--cream);
+    }
+    .pg-viewer::backdrop { background: rgba(20, 8, 3, 0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .pg-viewer[open] { display: grid; place-items: center; }
+    .pg-viewer__fig {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin: 0;
+      padding: 72px 76px 28px;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .pg-viewer__img {
+      display: block;
+      max-width: min(92vw, 1600px);
+      max-height: calc(100dvh - 160px);
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+    }
+    .pg-viewer__cap {
+      margin: 0;
+      font-family: var(--font-franklin);
+      font-size: 14px;
+      color: rgba(241, 230, 210, 0.72);
+      text-align: center;
+    }
+    .pg-viewer__btn {
+      position: fixed;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 1px solid rgba(241, 230, 210, 0.3);
+      border-radius: 50%;
+      background: rgba(39, 15, 5, 0.6);
+      color: var(--cream);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .pg-viewer__btn:hover { background: rgba(231, 204, 154, 0.16); border-color: rgba(231, 204, 154, 0.8); }
+    .pg-viewer__close { top: 18px; right: 18px; }
+    .pg-viewer__prev { left: 18px; top: 50%; translate: 0 -50%; }
+    .pg-viewer__next { right: 18px; top: 50%; translate: 0 -50%; }
+    .pg-viewer__btn[hidden] { display: none; }
+    @media (max-width: 760px) {
+      .pg-viewer__fig { padding: 64px 12px 20px; }
+      .pg-viewer__prev, .pg-viewer__next { top: auto; bottom: 18px; translate: none; }
+    }
+    html.pg-lock { overflow: hidden; }
+
+    /* Film: the Motion Studies reel full size, with its music (it only plays with sound here) */
+    .pg-film__video {
+      display: block;
+      width: min(92vw, 1600px);
+      width: min(92vw, 1600px, calc((100dvh - 170px) * 16 / 9));
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      background: #000;
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+    }
+    .pg-film__cap a { white-space: nowrap; color: var(--cream); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(241, 230, 210, 0.4); }
+    .pg-film__cap a:hover { text-decoration-color: currentColor; }
+
+    /* ── Playground: a darker room set into the page, the same espresso as the
+       Work page's Playground. Every piece plays here and opens its own spot there. ── */
+    .about-pg {
+      --pg-ink: #F6EEDD;
+      --pg-text: rgba(241, 230, 210, 0.74);
+      --pg-soft: rgba(241, 230, 210, 0.56);
+      --pg-gold: rgba(231, 204, 154, 0.85);
+      margin: clamp(8px, 2vw, 24px) clamp(10px, 1.6vw, 24px);
+      padding: clamp(72px, 9vw, 128px) var(--gutter) clamp(64px, 8vw, 112px);
+      border-radius: clamp(28px, 4vw, 56px);
+      background:
+        radial-gradient(70% 46% at 16% 0%, rgba(226, 160, 120, 0.16) 0%, rgba(226, 160, 120, 0) 70%),
+        radial-gradient(52% 34% at 90% 74%, rgba(120, 150, 230, 0.08) 0%, rgba(120, 150, 230, 0) 70%),
+        rgb(39, 15, 5);
+      color: var(--pg-ink);
+    }
+    .about-pg__inner { max-width: var(--max-w); margin: 0 auto; }
+    .about-pg__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(20px, 4vw, 64px);
+      align-items: end;
+      margin-bottom: clamp(36px, 5vw, 64px);
+    }
+    .about-pg__label {
+      font-family: var(--font-franklin-medium);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pg-gold);
+      margin-bottom: 20px;
+    }
+    .about-pg__title {
+      font-family: var(--font-instrument);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--pg-ink);
+    }
+    .about-pg__intro {
+      max-width: 40ch;
+      font-family: var(--font-source);
+      font-size: clamp(17px, 1.4vw, 20px);
+      line-height: 1.6;
+      color: var(--pg-text);
+    }
+    .about-pg__grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(28px, 3vw, 40px) clamp(12px, 1.6vw, 20px);
+    }
+    .about-pg__item { grid-column: span 3; display: flex; min-width: 0; }
+    .about-pg__item--cards { grid-column: span 5; }
+    .about-pg__item--glade { grid-column: span 7; }
+    .about-pg__link { display: flex; flex-direction: column; flex: 1; min-width: 0; color: inherit; text-decoration: none; }
+    .about-pg__tile {
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1c0b04;
+      box-shadow: 0 0 0 1px rgba(241, 230, 210, 0.08), 0 30px 54px -30px rgba(0, 0, 0, 0.9);
+    }
+    .about-pg__item--glade .about-pg__tile { aspect-ratio: 16 / 9; }
+    /* the glade sets the first row's height; the cards fill it */
+    .about-pg__item--cards .about-pg__tile { aspect-ratio: auto; flex: 1; min-height: 0; }
+    .about-pg__tile video,
+    .about-pg__tile > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out);
+    }
+    .about-pg__tile--archive video { object-position: left center; }
+    /* Motion Studies: a small chip says the film opens full size, with sound */
+    .about-pg__sound {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 28px;
+      padding: 0 12px 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(241, 230, 210, 0.22);
+      background: rgba(28, 11, 4, 0.6);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      color: var(--pg-ink);
+      font-family: var(--font-franklin-medium);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .about-pg__sound svg { flex: none; width: 8px; height: 9px; }
+    .about-pg__link:hover .about-pg__sound { background: rgba(60, 26, 10, 0.75); border-color: var(--pg-gold); }
+    .about-pg__link:hover .about-pg__tile video,
+    .about-pg__link:hover .about-pg__tile > img { transform: scale(1.03); }
+    .about-pg__link:focus-visible { outline: none; }
+    .about-pg__link:focus-visible .about-pg__tile { outline: 2px solid var(--pg-gold); outline-offset: 5px; }
+    /* Thinking of You: the four notecards fanned under a warm light; they spread on hover */
+    .about-pg__fan {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(58% 56% at 50% 46%, rgba(226, 160, 120, 0.22) 0%, rgba(226, 160, 120, 0) 72%), #1c0b04;
+    }
+    .about-pg__fan img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 30%;
+      height: auto;
+      border-radius: 3px;
+      box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.85);
+      transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r));
+      transition: transform 0.7s var(--ease-out);
+    }
+    .about-pg__link:hover .about-pg__fan img {
+      transform: translate(calc(-50% + var(--x) * 1.18), calc(-54% + var(--y))) rotate(calc(var(--r) * 1.4));
+    }
+    .about-pg__name {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 14px;
+      font-family: var(--font-instrument);
+      font-style: italic;
+      font-size: clamp(20px, 1.7vw, 24px);
+      line-height: 1.15;
+      color: var(--pg-ink);
+    }
+    .about-pg__name span {
+      flex: none;
+      font-style: normal;
+      font-size: 15px;
+      color: var(--pg-soft);
+      transition: transform 0.4s var(--ease-out), color 0.4s ease;
+    }
+    .about-pg__link:hover .about-pg__name span { transform: translateX(4px); color: var(--pg-gold); }
+    .about-pg__meta {
+      margin-top: 6px;
+      font-family: var(--font-franklin-medium);
+      font-size: 10.5px;
+      line-height: 1.5;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--pg-gold);
+    }
+    .about-pg__meta span { white-space: nowrap; }
+    /* below this the quarter-width columns can't hold "First Claude Code Exploration" on one line */
+    @media (max-width: 1240px) { .about-pg__meta span { white-space: normal; } }
+    .about-pg__more {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: clamp(40px, 5vw, 64px);
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 204, 154, 0.5);
+      color: var(--pg-ink);
+      font-family: var(--font-franklin-medium);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      box-shadow: 0 0 26px -6px rgba(226, 160, 120, 0.45);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .about-pg__more:hover { background: rgba(231, 204, 154, 0.12); border-color: rgba(231, 204, 154, 0.9); }
+    @media (max-width: 760px) {
+      .about-pg__head { grid-template-columns: 1fr; gap: 16px; align-items: start; }
+      .about-pg__grid { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
+      .about-pg__item,
+      .about-pg__item--cards,
+      .about-pg__item--glade { grid-column: span 1; }
+      .about-pg__item--cards,
+      .about-pg__item--glade { grid-column: 1 / -1; }
+      .about-pg__item--cards .about-pg__tile { flex: none; aspect-ratio: 4 / 3; }
+      .about-pg__tile { border-radius: 14px; }
+      .about-pg__name { font-size: 19px; margin-top: 12px; }
+      .about-pg__meta { font-size: 10px; letter-spacing: 0.14em; }
+      .about-pg__meta span { white-space: normal; }   /* the half-width columns are too narrow to hold a phrase whole */
+      .about-pg__sound { left: 8px; bottom: 8px; height: 24px; gap: 6px; padding: 0 9px 0 8px; font-size: 9px; letter-spacing: 0.1em; }
+      .about-pg__sound-w { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-pg__tile video, .about-pg__tile > img, .about-pg__fan img, .about-pg__name span { transition: none; }
+    }
+
+    /* Over the Playground room the nav turns to the same espresso glass, with cream ink */
+    .nav.nav--dark {
+      background: linear-gradient(180deg, rgb(39, 15, 5) 0%, rgba(39, 15, 5, 0.8) 40%, rgba(39, 15, 5, 0.5) 100%);
+    }
+    .nav.nav--dark::after { background: linear-gradient(180deg, rgba(39, 15, 5, 0.5) 0%, rgba(39, 15, 5, 0) 100%); }
+    .nav.nav--dark .nav__logo,
+    .nav.nav--dark .nav__toggle { color: var(--cream); }
+    @media (min-width: 721px) {
+      .nav.nav--dark .nav__links a { color: var(--cream); }
+    }
+    @media (max-width: 720px) {
+      .nav.nav--dark.is-open { background: transparent; }
+      .nav.nav--dark.is-open .nav__logo,
+      .nav.nav--dark.is-open .nav__toggle { color: var(--brown); }
+    }
+
     /* Contact — reskin for light ground */
     .about-contact .contact__heading { color: var(--black); }
     .about-contact .contact__sub      { color: rgba(0,0,0,0.6); }
@@ -252,6 +663,7 @@
     <a href="index.html" class="nav__logo">CHAR</a>
     <ul class="nav__links">
       <li><a href="work.html">Work</a></li>
+      <li><a href="work.html#playground">Play</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
@@ -263,8 +675,7 @@
     <section class="about-hero">
       <div class="about-section__inner about-hero__grid">
         <div>
-          <p class="about-hero__label reveal">About</p>
-          <h1 class="about-hero__title reveal">Designing for Community</h1>
+          <h1 class="about-hero__title">Designing for Community</h1>
           <p class="about-hero__sub reveal">My work extends beyond screens, supporting local creatives, students, and teams through accessible design, structure, and collaboration.</p>
         </div>
         <figure class="about-photo about-hero__photo reveal reveal-delay-1">
@@ -319,6 +730,186 @@
       </div>
     </section>
 
+    <!-- ============ Beyond the Screen ============
+         Two sets she co-designed with other Chicago artists, and her Art Cards table.
+         Originals: /Volumes/Char01/Portfolio/Port photos -->
+    <section class="about-section about-beyond" aria-labelledby="beyond-title">
+      <div class="about-section__inner">
+        <header class="about-beyond__head about-body">
+          <h2 class="about-section__heading reveal" id="beyond-title">Beyond the Screen</h2>
+          <p class="reveal">Some of my work you can stand in: two sets I co-designed with other Chicago artists, and the table where I sell my own art. I wasn&rsquo;t paid for either set. They&rsquo;re just two I was proud to contribute to.</p>
+        </header>
+
+        <article class="about-piece">
+          <div class="about-piece__text reveal">
+            <div>
+              <h3 class="about-piece__title">The Green Chair</h3>
+              <p class="about-piece__meta"><span>Set Design</span> · <span>Prop Aging</span> · <span>Staging</span></p>
+            </div>
+            <p class="about-piece__copy">I helped my friend <a href="https://www.instagram.com/_.arrri._/" target="_blank" rel="noopener">Olivia</a> build this set to make content for her brand. We aged the chair together in her basement with coffee, airbrushing and light sanding. I also helped stage it and brought the stained glass lamp.</p>
+          </div>
+          <div class="about-strip reveal">
+            <figure class="about-shot" style="--r: 0.6875">
+              <button class="about-shot__frame" type="button" data-view="About/sets/chair-portrait.webp" data-group="chair" data-caption="The Green Chair. On set, beside the stained glass lamp I brought." aria-label="Open the photo of Charlesa on the green chair set">
+                <img src="About/sets/chair-portrait-sm.webp" srcset="About/sets/chair-portrait-sm.webp 640w, About/sets/chair-portrait.webp 1100w" sizes="(max-width: 760px) 100vw, 32vw" width="1100" height="1600" loading="lazy" decoding="async" alt="Charlesa in green, seated in the velvet chair beside the stained glass lamp, with dried grasses all around." />
+              </button>
+              <figcaption class="about-shot__cap">On set</figcaption>
+            </figure>
+            <figure class="about-shot" style="--r: 0.8784">
+              <button class="about-shot__frame" type="button" data-view="About/sets/chair-set.webp" data-group="chair" data-caption="The Green Chair. The chair Olivia and I aged in her basement." aria-label="Open the photo of the aged chair">
+                <img src="About/sets/chair-set-sm.webp" srcset="About/sets/chair-set-sm.webp 640w, About/sets/chair-set.webp 896w" sizes="(max-width: 760px) 50vw, 40vw" width="896" height="1020" loading="lazy" decoding="async" alt="The tufted green velvet chair alone in the set, between pink drapes, under the stained glass lamp, with leaves on the floor." />
+              </button>
+              <figcaption class="about-shot__cap">The chair we aged</figcaption>
+            </figure>
+            <figure class="about-shot" style="--r: 0.687">
+              <button class="about-shot__frame" type="button" data-view="About/sets/chair-foliage.webp" data-group="chair" data-caption="The Green Chair. The set through the foliage." aria-label="Open the photo of the set through the foliage">
+                <img src="About/sets/chair-foliage-sm.webp" srcset="About/sets/chair-foliage-sm.webp 640w, About/sets/chair-foliage.webp 1100w" sizes="(max-width: 760px) 50vw, 32vw" width="1100" height="1601" loading="lazy" decoding="async" alt="The chair and the glowing stained glass lamp seen through tall dried grasses at night." />
+              </button>
+              <figcaption class="about-shot__cap">Through the foliage</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="about-piece">
+          <div class="about-piece__text reveal">
+            <div>
+              <h3 class="about-piece__title">The E-commerce Set</h3>
+              <p class="about-piece__meta"><span>Set Build</span> · <span>Color Story</span> · <span>E-commerce</span></p>
+            </div>
+            <p class="about-piece__copy">I built this set for an e-commerce shoot for a new store opening in Chicago, and created the color story for the shoot.</p>
+          </div>
+          <div class="about-strip reveal">
+            <figure class="about-shot" style="--r: 0.6667">
+              <button class="about-shot__frame" type="button" data-view="About/sets/blue-portrait.webp" data-group="blue" data-caption="The E-commerce Set. On set for a new Chicago store." aria-label="Open the photo of Charlesa on the e-commerce set">
+                <img src="About/sets/blue-portrait-sm.webp" srcset="About/sets/blue-portrait-sm.webp 640w, About/sets/blue-portrait.webp 1100w" sizes="(max-width: 760px) 100vw, 34vw" width="1100" height="1650" loading="lazy" decoding="async" alt="Charlesa in a white dress, holding an orange rose behind a tall arrangement of orange flowers, against cobalt blue drapes." />
+              </button>
+              <figcaption class="about-shot__cap">On set</figcaption>
+            </figure>
+            <figure class="about-shot" style="--r: 0.6403">
+              <button class="about-shot__frame" type="button" data-view="About/sets/blue-arrangement.webp" data-group="blue" data-caption="The E-commerce Set. The arrangement against the cobalt drapes." aria-label="Open the photo of the flower arrangement">
+                <img src="About/sets/blue-arrangement-sm.webp" srcset="About/sets/blue-arrangement-sm.webp 640w, About/sets/blue-arrangement.webp 1100w" sizes="(max-width: 760px) 50vw, 33vw" width="1100" height="1718" loading="lazy" decoding="async" alt="A tall arrangement of orange poppies, roses and gladiolus in a dark vase, framed by cobalt blue drapes and hanging orange blooms." />
+              </button>
+              <figcaption class="about-shot__cap">The arrangement</figcaption>
+            </figure>
+            <figure class="about-shot" style="--r: 0.5607">
+              <button class="about-shot__frame" type="button" data-view="About/sets/blue-concept.webp" data-group="blue" data-caption="The E-commerce Set. The concept, mocked up in the studio." aria-label="Open the concept mockup">
+                <img src="About/sets/blue-concept-sm.webp" srcset="About/sets/blue-concept-sm.webp 640w, About/sets/blue-concept.webp 1100w" sizes="(max-width: 760px) 50vw, 29vw" width="1100" height="1962" loading="lazy" decoding="async" alt="A mockup of the set in a white studio: a cobalt floor, hanging blue panels with florals, and orange flowers in a pale vase." />
+              </button>
+              <figcaption class="about-shot__cap">The concept</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="about-piece">
+          <div class="about-piece__text reveal">
+            <div>
+              <h3 class="about-piece__title">Art Cards</h3>
+              <p class="about-piece__meta"><span>Solopreneur</span> · <span>Vending</span></p>
+            </div>
+            <div class="about-piece__copy">
+              <p>This is me vending as a solopreneur: showcasing my art and selling it myself.</p>
+              <p>These are from my second time vending. I&rsquo;ve done it four times this year with my family, and it&rsquo;s a fun way for us to meet new people and learn business together.</p>
+            </div>
+          </div>
+          <div class="about-strip about-strip--two reveal">
+            <figure class="about-shot" style="--r: 1.3333">
+              <button class="about-shot__frame" type="button" data-view="About/art-cards/at-table.webp" data-group="cards" data-caption="Art Cards. At my table, my second time vending." aria-label="Open the photo of Charlesa at her Art Cards table">
+                <img src="About/art-cards/at-table-sm.webp" srcset="About/art-cards/at-table-sm.webp 800w, About/art-cards/at-table.webp 1600w" sizes="(max-width: 760px) 100vw, 60vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Charlesa arranging her photo cards at her Art Cards by Charlesa Designs table, beside a price board and a miniature scene in a glass case." />
+              </button>
+              <figcaption class="about-shot__cap">At my table</figcaption>
+            </figure>
+            <figure class="about-shot" style="--r: 0.8">
+              <button class="about-shot__frame" type="button" data-view="About/art-cards/table.webp" data-group="cards" data-caption="Art Cards by Charlesa Designs. The whole table." aria-label="Open the photo of the whole Art Cards table">
+                <img src="About/art-cards/table-sm.webp" srcset="About/art-cards/table-sm.webp 640w, About/art-cards/table.webp 1100w" sizes="(max-width: 760px) 100vw, 36vw" width="1100" height="1375" loading="lazy" decoding="async" alt="The whole Art Cards table: the banner, the price board, her photo cards on stands and the miniature scene in its glass case." />
+              </button>
+              <figcaption class="about-shot__cap">The whole table</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Playground ============
+         The same pieces as the Work page's Playground, each playing here and opening its
+         own spot there (work.html#…). Media is shared from Playground/. -->
+    <section class="about-pg" id="playground" aria-labelledby="about-pg-title">
+      <div class="about-pg__inner">
+        <header class="about-pg__head reveal">
+          <div>
+            <p class="about-pg__label">Playground</p>
+            <h2 class="about-pg__title" id="about-pg-title">Off the clock.</h2>
+          </div>
+          <p class="about-pg__intro">Work I do outside my day job, unpaid, to explore and learn new tools. Open any piece to see it up close.</p>
+        </header>
+        <ul class="about-pg__grid reveal">
+          <li class="about-pg__item about-pg__item--cards">
+            <a class="about-pg__link" href="work.html#thinking-of-you">
+              <span class="about-pg__tile">
+                <span class="about-pg__fan" aria-hidden="true">
+                  <img src="Playground/cards/argentina.webp" width="640" height="906" loading="lazy" decoding="async" alt="" style="--x: -100%; --y: 6%; --r: -8deg" />
+                  <img src="Playground/cards/chicago-garden.webp" width="640" height="906" loading="lazy" decoding="async" alt="" style="--x: -33%; --y: 0%; --r: -2.5deg" />
+                  <img src="Playground/cards/chicago-horse.webp" width="640" height="906" loading="lazy" decoding="async" alt="" style="--x: 33%; --y: 2%; --r: 3deg" />
+                  <img src="Playground/cards/new-orleans.webp" width="640" height="906" loading="lazy" decoding="async" alt="" style="--x: 100%; --y: 8%; --r: 8.5deg" />
+                </span>
+              </span>
+              <span class="about-pg__name">Thinking of You <span aria-hidden="true">→</span></span>
+              <span class="about-pg__meta">Original Photography</span>
+            </a>
+          </li>
+          <li class="about-pg__item about-pg__item--glade">
+            <a class="about-pg__link" href="work.html#the-mossy-glade">
+              <span class="about-pg__tile">
+                <video src="Playground/shop/glade.mp4" poster="Playground/shop/glade.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </span>
+              <span class="about-pg__name">The Mossy Glade <span aria-hidden="true">→</span></span>
+              <span class="about-pg__meta">3D Web · Claude · Shopify</span>
+            </a>
+          </li>
+          <li class="about-pg__item">
+            <a class="about-pg__link" href="work.html#archive-deconstructor">
+              <span class="about-pg__tile about-pg__tile--archive">
+                <video src="Playground/archive/archive.mp4" poster="Playground/archive/archive.jpg" width="1920" height="1200" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </span>
+              <span class="about-pg__name">Archive Deconstructor <span aria-hidden="true">→</span></span>
+              <span class="about-pg__meta"><span>First Claude Code Exploration</span> · <span>Existing Data Set</span></span>
+            </a>
+          </li>
+          <li class="about-pg__item">
+            <a class="about-pg__link" href="work.html#feather">
+              <span class="about-pg__tile">
+                <video src="Playground/feather/feather-wind.mp4" poster="Playground/feather/feather-wind.jpg" width="1280" height="890" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </span>
+              <span class="about-pg__name">Feather <span aria-hidden="true">→</span></span>
+              <span class="about-pg__meta">Painting · 3D</span>
+            </a>
+          </li>
+          <li class="about-pg__item">
+            <a class="about-pg__link" href="work.html#motion-studies" data-film="Playground/veo/reel-full.mp4" data-film-poster="Playground/veo/reel-full.jpg" aria-label="Motion Studies: watch both films full size, with sound">
+              <span class="about-pg__tile">
+                <!-- both Veo 3 films in one square reel: the vine heart in full, then the jewelry campaign.
+                     It rests on the heart and plays muted from the start on hover (on phones, once it's on screen).
+                     A click opens the full film, with its music. -->
+                <video src="Playground/veo/reel.mp4?v=3" poster="Playground/veo/reel.jpg?v=3" width="640" height="640" muted loop playsinline preload="none" aria-hidden="true" data-hover-play></video>
+                <span class="about-pg__sound" aria-hidden="true"><svg viewBox="0 0 8 9"><path d="M0 0l8 4.5L0 9z" fill="currentColor"/></svg><span><span class="about-pg__sound-w">Watch </span>with sound</span></span>
+              </span>
+              <span class="about-pg__name">Motion Studies <span aria-hidden="true">→</span></span>
+              <span class="about-pg__meta">Created with Google Veo 3</span>
+            </a>
+          </li>
+          <li class="about-pg__item">
+            <a class="about-pg__link" href="work.html#layering">
+              <span class="about-pg__tile">
+                <img src="Playground/layering/render.webp" width="1100" height="733" loading="lazy" decoding="async" alt="" />
+              </span>
+              <span class="about-pg__name">Layering <span aria-hidden="true">→</span></span>
+              <span class="about-pg__meta"><span>Columbia College Chicago</span> · <span>Fall 2025</span></span>
+            </a>
+          </li>
+        </ul>
+        <a class="about-pg__more reveal" href="work.html#playground">Step into the Playground <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
     <!-- ============ What Comes Next ============ -->
     <section class="about-section">
       <div class="about-section__inner about-body">
@@ -359,6 +950,24 @@
 
   </main>
 
+  <dialog class="pg-viewer" aria-label="Photo viewer">
+    <figure class="pg-viewer__fig">
+      <img class="pg-viewer__img" src="" alt="" />
+      <figcaption class="pg-viewer__cap"></figcaption>
+    </figure>
+    <button class="pg-viewer__btn pg-viewer__close" type="button" aria-label="Close">✕</button>
+    <button class="pg-viewer__btn pg-viewer__prev" type="button" aria-label="Previous">←</button>
+    <button class="pg-viewer__btn pg-viewer__next" type="button" aria-label="Next">→</button>
+  </dialog>
+
+  <dialog class="pg-viewer pg-film" aria-label="Motion Studies film">
+    <figure class="pg-viewer__fig">
+      <video class="pg-film__video" width="1920" height="1080" controls playsinline preload="none"></video>
+      <figcaption class="pg-viewer__cap pg-film__cap">Motion Studies · Created with Google Veo 3 · <a href="work.html#motion-studies">See them on the Work page</a></figcaption>
+    </figure>
+    <button class="pg-viewer__btn pg-viewer__close" type="button" aria-label="Close">✕</button>
+  </dialog>
+
   <!-- ============ Footer ============ -->
   <footer class="footer">
     <a href="index.html" class="footer__logo">CHAR</a>
@@ -389,6 +998,207 @@
       } else {
         revealEls.forEach(function (el) { el.classList.add('visible'); });
       }
+    })();
+
+    /* Hero title: typed out letter by letter behind a caret (the case studies' typewriter),
+       then the line under it rises in. With reduced motion it simply shows. */
+    (function () {
+      var q = document.querySelector('.about-hero__title');
+      if (!q || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var text = q.textContent.trim();
+      var chars = [];
+      var vis = document.createElement('span');
+      vis.setAttribute('aria-hidden', 'true');
+      text.split(' ').forEach(function (word, i) {
+        if (i) vis.appendChild(document.createTextNode(' '));
+        var w = document.createElement('span');
+        w.className = 'w';
+        word.split('').forEach(function (ch) {
+          var c = document.createElement('span');
+          c.className = 'c';
+          c.textContent = ch;
+          w.appendChild(c);
+          chars.push(c);
+        });
+        vis.appendChild(w);
+      });
+      var sr = document.createElement('span');
+      sr.className = 'about-sr';
+      sr.textContent = text;
+      q.textContent = '';
+      q.appendChild(sr);
+      q.appendChild(vis);
+      q.classList.add('is-ready');
+      var caret = document.createElement('span');
+      caret.className = 'about-caret';
+      /* a human rhythm: quick letters, a beat after each word. Times are planned up front
+         and each tick catches up, so a busy page never slows it down. */
+      var START = 450, at = [], tsum = 0;
+      for (var k = 0; k < chars.length; k++) {
+        at.push(tsum);
+        var nxt = chars[k + 1];
+        tsum += 52 + Math.random() * 38 + (nxt && !nxt.previousSibling ? 120 : 0);
+      }
+      var sub = document.querySelector('.about-hero__sub');
+      if (sub) sub.style.transitionDelay = Math.round(START + tsum + 150) + 'ms';
+      setTimeout(function () {
+        var i = 0, t0 = performance.now();
+        (function tick() {
+          var now = performance.now() - t0;
+          while (i < chars.length && at[i] <= now) {
+            chars[i].classList.add('on');
+            chars[i].appendChild(caret);
+            i++;
+          }
+          if (i >= chars.length) { setTimeout(function () { caret.classList.add('is-out'); }, 2600); return; }
+          setTimeout(tick, 16);
+        })();
+      }, START);
+    })();
+
+    /* While the Playground room is under the nav, the nav (and Safari's status bar) turns espresso */
+    (function () {
+      var nav = document.querySelector('.nav'), pg = document.getElementById('playground');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (!nav || !pg) return;
+      var dark = null, queued = false;
+      function check() {
+        queued = false;
+        var r = pg.getBoundingClientRect(), mid = nav.offsetHeight / 2;
+        var d = r.top < mid && r.bottom > mid;
+        if (d === dark) return;
+        dark = d;
+        nav.classList.toggle('nav--dark', d);
+        if (meta) meta.setAttribute('content', d ? '#270f05' : '#f4ead3');
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      check();
+    })();
+
+    /* Playground videos loop only while they're on screen; with reduced motion the posters stay.
+       A video marked data-hover-play (Motion Studies) instead rests on its poster and, on screens
+       with a mouse, plays from the very start on hover or focus: the vine heart in full, then the
+       jewelry campaign. Moving away puts the poster back. */
+    (function () {
+      var vids = document.querySelectorAll('.about-pg video');
+      if (!vids.length || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) play(v);
+          else v.pause();
+        });
+      }, { threshold: 0.3 });
+      /* hover videos start loading once they're near, so the first hover plays right away */
+      var warm = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.preload = 'auto'; warm.unobserve(e.target); }
+        });
+      }, { rootMargin: '300px 0px' });
+      Array.prototype.forEach.call(vids, function (v) {
+        var link = v.closest('a');
+        if (!canHover || !link || !v.hasAttribute('data-hover-play')) { io.observe(v); return; }
+        warm.observe(v);
+        function start() { v.currentTime = 0; play(v); }
+        function stop() { v.pause(); v.load(); }
+        link.addEventListener('mouseenter', start);
+        link.addEventListener('focus', start);
+        link.addEventListener('mouseleave', stop);
+        link.addEventListener('blur', stop);
+      });
+    })();
+
+    /* Viewer: tap a photo to see it up close. Arrows (on screen or on the keyboard)
+       step through its set; Esc or a tap outside closes. */
+    (function () {
+      var dlg = document.querySelector('.pg-viewer:not(.pg-film)');
+      if (!dlg || typeof dlg.showModal !== 'function') return;
+      var img = dlg.querySelector('.pg-viewer__img'), cap = dlg.querySelector('.pg-viewer__cap');
+      var prev = dlg.querySelector('.pg-viewer__prev'), next = dlg.querySelector('.pg-viewer__next');
+      var items = [], at = 0, opener = null;
+      /* resolve photos against the stylesheet's folder (the site root), so they also load
+         where the page itself is served from a stand-in address, like the app's preview */
+      var css = document.querySelector('link[rel="stylesheet"]');
+      var root = css ? css.href.slice(0, css.href.lastIndexOf('/') + 1) : document.baseURI;
+      function full(p) { try { return new URL(p, root).href; } catch (e) { return p; } }
+      function render() {
+        var el = items[at], thumb = el.querySelector('img');
+        img.src = full(el.getAttribute('data-view'));
+        img.alt = thumb ? thumb.alt : (el.getAttribute('aria-label') || '');
+        cap.textContent = el.getAttribute('data-caption') || '';
+        prev.hidden = next.hidden = items.length < 2;
+      }
+      function open(el) {
+        var g = el.getAttribute('data-group');
+        items = g ? Array.prototype.slice.call(document.querySelectorAll('[data-view][data-group="' + g + '"]')) : [el];
+        at = Math.max(0, items.indexOf(el));
+        opener = el;
+        render();
+        document.documentElement.classList.add('pg-lock');
+        dlg.showModal();
+      }
+      function step(d) { if (items.length < 2) return; at = (at + d + items.length) % items.length; render(); }
+      Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (el) {
+        el.addEventListener('click', function () { open(el); });
+      });
+      dlg.querySelector('.pg-viewer__close').addEventListener('click', function () { dlg.close(); });
+      prev.addEventListener('click', function () { step(-1); });
+      next.addEventListener('click', function () { step(1); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('pg-viewer__fig')) dlg.close(); });
+      dlg.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      });
+      dlg.addEventListener('close', function () {
+        document.documentElement.classList.remove('pg-lock');
+        img.removeAttribute('src');
+        if (opener) opener.focus();
+      });
+    })();
+
+    /* Film: clicking Motion Studies opens the full film, with its music. The tile's preview
+       stays muted; sound only plays here, once someone has chosen to watch. Without
+       scripts the tile still goes to the films on the Work page. */
+    (function () {
+      var dlg = document.querySelector('.pg-film');
+      var links = document.querySelectorAll('[data-film]');
+      if (!dlg || !links.length || typeof dlg.showModal !== 'function') return;
+      var v = dlg.querySelector('video'), opener = null, preview = null;
+      var css = document.querySelector('link[rel="stylesheet"]');
+      var root = css ? css.href.slice(0, css.href.lastIndexOf('/') + 1) : document.baseURI;
+      function full(p) { try { return new URL(p, root).href; } catch (e) { return p; } }
+      function play(el) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+      Array.prototype.forEach.call(links, function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          opener = a;
+          preview = a.querySelector('video');
+          if (preview) preview.pause();
+          var poster = a.getAttribute('data-film-poster');
+          if (poster) v.poster = full(poster);
+          v.src = full(a.getAttribute('data-film'));
+          v.muted = false;
+          document.documentElement.classList.add('pg-lock');
+          dlg.showModal();
+          play(v);
+        });
+      });
+      dlg.querySelector('.pg-viewer__close').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('pg-viewer__fig')) dlg.close(); });
+      dlg.addEventListener('close', function () {
+        v.pause();
+        v.removeAttribute('src');
+        v.load();
+        document.documentElement.classList.remove('pg-lock');
+        /* on phones the preview loops while on screen, so pick it back up */
+        if (preview && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) play(preview);
+        if (opener) opener.focus({ preventScroll: true });
+      });
     })();
   </script>
 

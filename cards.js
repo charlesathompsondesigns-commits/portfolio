@@ -12,6 +12,7 @@
         { el: work.querySelector('.case-card--sundrop'),   c: '238,220,226' },
         { el: work.querySelector('.case-card--braid'),     c: '223,213,237' },
         { el: work.querySelector('.case-card--wwr'),       c: '222,232,219' },
+        { el: work.querySelector('.case-card--ba'),        c: '224,220,244' },
         { el: work.querySelector('.case-card--chronicle'), c: '220,232,244' }
       ].filter(function (x) { return x.el; });
       if (!all.length) return;
@@ -288,6 +289,41 @@
             if (e.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
             else v.pause();
           });
+        });
+      }, { threshold: 0.35 }).observe(stage);
+    })();
+    /* Black Ambition card: The Deeper Bet builds itself layer by layer while the card is
+       on screen (base, nebula, colour, type, then the infographic, which holds longest),
+       and the timeline under the frame fills with each layer. With reduced motion, or
+       before the card is reached, the finished infographic shows. */
+    (function () {
+      var stage = document.querySelector('[data-ba-stage]');
+      if (!stage) return;
+      var imgs = stage.querySelectorAll('.ba-stage__frame img');
+      var steps = stage.querySelectorAll('.ba-stage__steps li');
+      var n = imgs.length, k = n - 1, timer = 0, on = false;
+      var STEP = 1300, HOLD = 3400;
+      function show(i, animate) {
+        for (var j = 0; j < n; j++) {
+          imgs[j].classList.toggle('is-on', j <= i);
+          if (steps[j]) {
+            steps[j].classList.toggle('is-done', animate ? j < i : j <= i);
+            steps[j].classList.toggle('is-now', !!animate && j === i);
+          }
+        }
+        stage.style.setProperty('--ba-step', (i === n - 1 ? HOLD : STEP) + 'ms');
+      }
+      function next() {
+        k = (k + 1) % n;
+        show(k, true);
+        timer = setTimeout(next, k === n - 1 ? HOLD : STEP);
+      }
+      show(n - 1, false);
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !on) { on = true; k = -1; next(); }
+          else if (!e.isIntersecting && on) { on = false; clearTimeout(timer); show(n - 1, false); }
         });
       }, { threshold: 0.35 }).observe(stage);
     })();

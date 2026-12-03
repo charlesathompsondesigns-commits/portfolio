@@ -4,19 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Work · Charlesa Thompson</title>
-  <meta name="description" content="Every case study by Charlesa Thompson: product, spatial and assistive design, sculpture and 3D worlds." />
+  <meta name="description" content="Every case study by Charlesa Thompson: product, spatial and assistive design, campaigns, sculpture and 3D worlds, plus a playground of the unpaid work she does outside her day job to explore new tools." />
   <meta name="theme-color" content="#f4ead3" />
   <link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-16.png?v=3" type="image/png" sizes="16x16" />
   <link rel="icon" href="/icon-192.png?v=3" type="image/png" sizes="192x192" />
   <link rel="shortcut icon" href="/favicon.ico?v=3" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="styles.css?v=20261129" />
+  <link rel="stylesheet" href="styles.css?v=20261202" />
   <script defer src="nav.js?v=20261119-2"></script>
   <style>
     /* ========================================================
        Work page: the full catalog of case studies, on the About
-       page's cream, with each card on its own colour band.
+       page's cream, with each card on its own colour band, then
+       the Playground in a darker room that runs into the footer.
        ======================================================== */
     /* cream sits on html so the Projects colour bands (painted just behind #work) show through the body */
     html { background: rgb(244, 234, 211); }
@@ -54,8 +55,39 @@
       line-height: 1.6;
       color: rgba(11, 8, 32, 0.72);
     }
+    /* jump links: the case studies, or straight down to the Playground */
+    .work-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: clamp(24px, 3vw, 36px);
+    }
+    .work-jump a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 40px;
+      padding: 0 16px 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(11, 8, 32, 0.28);
+      background: rgba(255, 255, 255, 0.22);
+      font-family: var(--font-franklin-medium);
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      color: #0B0820;
+      text-decoration: none;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .work-jump a:hover { background: rgba(255, 255, 255, 0.5); border-color: rgba(11, 8, 32, 0.5); }
+    .work-jump__count {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(11, 8, 32, 0.5);
+    }
+    .work-jump__arrow { font-size: 14px; line-height: 1; }
     .work-list { padding-top: clamp(48px, 7vw, 96px); }
     .work-list .case-stack { gap: clamp(88px, 11vh, 160px); }
+    #work, #playground { scroll-margin-top: var(--nav-height); }
 
     /* ── Glass nav, like Braid and 808: starts at exactly the page colour (what
        Safari paints behind the status bar) and clears into frosted glass, with
@@ -94,6 +126,436 @@
       .nav__links li { border-bottom-color: rgba(39, 15, 5, 0.14); }
       .nav.is-open { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
+    /* Over the Playground the nav turns to the same espresso glass, with cream ink */
+    .nav.nav--dark {
+      background: linear-gradient(180deg, rgb(39, 15, 5) 0%, rgba(39, 15, 5, 0.8) 40%, rgba(39, 15, 5, 0.5) 100%);
+    }
+    .nav.nav--dark::after { background: linear-gradient(180deg, rgba(39, 15, 5, 0.5) 0%, rgba(39, 15, 5, 0) 100%); }
+    .nav.nav--dark .nav__logo,
+    .nav.nav--dark .nav__toggle { color: var(--cream); }
+    @media (min-width: 721px) {
+      .nav.nav--dark .nav__links a { color: var(--cream); }
+    }
+    @media (max-width: 720px) {
+      .nav.nav--dark.is-open { background: transparent; }
+      .nav.nav--dark.is-open .nav__logo,
+      .nav.nav--dark.is-open .nav__toggle { color: var(--brown); }
+    }
+
+    /* ========================================================
+       Playground: unpaid work outside her day job, where she explores and learns new tools, in a darker room.
+       Same espresso as the footer, so the two read as one space;
+       rounded top corners mark it as its own room.
+       ======================================================== */
+    .playground {
+      --pg-ink: #F6EEDD;
+      --pg-text: rgba(241, 230, 210, 0.74);
+      --pg-soft: rgba(241, 230, 210, 0.56);
+      --pg-gold: rgba(231, 204, 154, 0.85);
+      position: relative;
+      margin-top: clamp(8px, 2vw, 32px);
+      padding-top: clamp(88px, 11vw, 160px);
+      padding-bottom: clamp(104px, 12vw, 176px);
+      border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0;
+      background:
+        radial-gradient(70% 46% at 16% 0%, rgba(226, 160, 120, 0.16) 0%, rgba(226, 160, 120, 0) 70%),
+        radial-gradient(52% 34% at 90% 30%, rgba(120, 150, 230, 0.08) 0%, rgba(120, 150, 230, 0) 70%),
+        rgb(39, 15, 5);
+      color: var(--pg-ink);
+    }
+    .pg-head { margin-bottom: clamp(72px, 10vw, 136px); }
+    .pg-label {
+      font-family: var(--font-franklin-medium);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pg-gold);
+      margin: 0 0 20px;
+    }
+    .pg-title {
+      font-family: var(--font-instrument);
+      font-weight: 400;
+      font-size: clamp(60px, 8.4vw, 124px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--pg-ink);
+      margin: 0 0 20px;
+    }
+    .pg-intro {
+      max-width: 40ch;
+      margin: 0;
+      font-family: var(--font-franklin);
+      font-size: clamp(16px, 1.3vw, 19px);
+      line-height: 1.6;
+      color: var(--pg-text);
+    }
+
+    .pg-piece + .pg-piece { margin-top: clamp(104px, 13vw, 188px); }
+    .pg-piece { scroll-margin-top: calc(var(--nav-height) + 32px); }   /* About links land on a piece below the nav */
+    .pg-piece__head {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(20px, 4vw, 64px);
+      align-items: end;
+      margin-bottom: clamp(28px, 3.4vw, 44px);
+    }
+    .pg-piece__title {
+      font-family: var(--font-instrument);
+      font-weight: 400;
+      font-size: clamp(46px, 5.4vw, 84px);
+      line-height: 1;
+      letter-spacing: -0.015em;
+      color: var(--pg-ink);
+      margin: 0;
+    }
+    .pg-piece__about p {
+      max-width: 46ch;
+      margin: 0;
+      font-family: var(--font-franklin);
+      font-size: clamp(15px, 1.15vw, 17px);
+      line-height: 1.6;
+      color: var(--pg-text);
+    }
+    .pg-piece__about .pg-piece__meta {
+      max-width: none;
+      margin-top: 14px;
+      font-family: var(--font-franklin-medium);
+      font-size: 11px;
+      line-height: 1.4;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pg-gold);
+    }
+    .pg-piece__meta span { white-space: nowrap; }   /* long labels break at the dot, not mid-phrase */
+    .pg-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 204, 154, 0.5);
+      color: var(--pg-ink);
+      font-family: var(--font-franklin-medium);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      box-shadow: 0 0 26px -6px rgba(226, 160, 120, 0.45);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .pg-link:hover { background: rgba(231, 204, 154, 0.12); border-color: rgba(231, 204, 154, 0.9); }
+
+    /* tiles: framed media on the dark ground; captions sit underneath, never inside */
+    .pg-fig { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+    .pg-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1c0b04;
+      color: inherit;
+      cursor: zoom-in;
+      box-shadow: 0 0 0 1px rgba(241, 230, 210, 0.08), 0 34px 60px -32px rgba(0, 0, 0, 0.9);
+    }
+    a.pg-tile { cursor: pointer; }
+    .pg-tile video,
+    .pg-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out);
+    }
+    .pg-tile:hover video,
+    .pg-tile:hover img { transform: scale(1.025); }
+    .pg-tile:focus-visible,
+    .pg-step__frame:focus-visible,
+    .pg-card:focus-visible { outline: 2px solid var(--pg-gold); outline-offset: 5px; }
+    .pg-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 12px;
+      font-family: var(--font-franklin);
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--pg-soft);
+    }
+
+    /* Feather: the painting in the wind beside the finished salon, filmed live in a browser window */
+    .pg-feather {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: clamp(12px, 1.6vw, 20px);
+    }
+    .pg-tile--wind { aspect-ratio: 1280 / 890; }
+    /* the window sets the row's height; the painting fills it (its video is taken out of the flow so it can't push the row taller) */
+    .pg-feather .pg-tile--wind { flex: 1; min-height: 0; aspect-ratio: auto; }
+    .pg-feather .pg-tile--wind video { position: absolute; inset: 0; }
+    .pg-fig--site .pg-browser__view { aspect-ratio: 16 / 9; }
+
+    /* Thinking of You: the four notecards fanned out under a warm light; tap to turn one over */
+    .pg-cards {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: clamp(16px, 3vw, 40px) 0 clamp(28px, 3vw, 44px);
+    }
+    .pg-cards::before {
+      content: "";
+      position: absolute;
+      inset: -14% 6% -6%;
+      background: radial-gradient(closest-side, rgba(231, 204, 154, 0.17), rgba(231, 204, 154, 0));
+      pointer-events: none;
+    }
+    .pg-card {
+      --r: 0deg;
+      --y: 0px;
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      width: clamp(150px, 19vw, 252px);
+      aspect-ratio: 640 / 906;
+      margin: 0 clamp(-22px, -1.4vw, -10px);
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: none;
+      cursor: pointer;
+      perspective: 1400px;
+      transform: translateY(var(--y)) rotate(var(--r));
+      transition: transform 0.6s var(--ease-out);
+    }
+    .pg-card:hover,
+    .pg-card:focus-visible { z-index: 3; transform: translateY(calc(var(--y) - 18px)) rotate(calc(var(--r) * 0.3)); }
+    .pg-card__inner {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transition: transform 0.9s var(--ease-out);
+    }
+    .pg-card.is-flipped .pg-card__inner { transform: rotateY(180deg); }
+    .pg-card__face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 24px 40px -18px rgba(0, 0, 0, 0.9), 0 6px 14px -6px rgba(0, 0, 0, 0.55);
+    }
+    .pg-card__back { transform: rotateY(180deg); }
+
+    /* Layering: the drawing and the vector on cream mats like prints on a wall, then the full
+       render, twice as wide and unmatted, so it reads as the finished piece */
+    .pg-steps {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+      gap: clamp(12px, 1.6vw, 22px);
+      align-items: end;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .pg-step__frame {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      margin: 0;
+      padding: 9%;
+      border: 0;
+      border-radius: 4px;
+      background: #F3EEE3;
+      cursor: zoom-in;
+      box-shadow: 0 26px 46px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.05) inset;
+      transition: transform 0.5s var(--ease-out);
+    }
+    .pg-step__frame:hover { transform: translateY(-6px); }
+    .pg-step__frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .pg-step--render .pg-step__frame { aspect-ratio: 3 / 2; padding: 0; overflow: hidden; }
+    .pg-step--render .pg-step__frame img { object-fit: cover; }
+    .pg-step__cap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 14px;
+      font-family: var(--font-franklin);
+      font-size: 13px;
+      color: var(--pg-text);
+    }
+    .pg-step__n {
+      font-family: var(--font-franklin-medium);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--pg-gold);
+    }
+
+    /* The Mossy Glade: the print shop as a place. The glade plays in a browser window
+       (the live site, filmed); the card's page sits beside it. Mirrors Feather's grid. */
+    .pg-piece + .pg-piece--shop { margin-top: clamp(72px, 9vw, 132px); }
+    .pg-piece--shop { position: relative; }
+    .pg-piece--shop::before {
+      content: "";
+      position: absolute;
+      inset: 18% 0 -14%;
+      background: radial-gradient(closest-side, rgba(136, 176, 98, 0.17), rgba(136, 176, 98, 0));
+      pointer-events: none;
+    }
+    .pg-piece--shop > * { position: relative; }
+    .pg-shop {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr);
+      gap: clamp(12px, 1.6vw, 20px);
+    }
+    .pg-fig--glade { grid-column: 2; grid-row: 1; }
+    .pg-fig--panel { grid-column: 1; grid-row: 1; }
+    .pg-browser { background: #121a10; }
+    .pg-browser__bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 16px;
+      background: #18211a;
+      border-bottom: 1px solid rgba(241, 230, 210, 0.07);
+    }
+    .pg-browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(241, 230, 210, 0.2); }
+    .pg-browser__url {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100% - 120px);
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: rgba(241, 230, 210, 0.07);
+      font-family: var(--font-franklin);
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+      color: var(--pg-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pg-browser__view { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+    /* the window sets the row's height; the card's page fills it, kept to its right edge */
+    .pg-fig--panel .pg-tile { flex: 1; min-height: 0; background: #1b251c; }
+    .pg-fig--panel .pg-tile img { position: absolute; inset: 0; object-position: right center; }
+
+    /* Motion Studies: two Veo 3 films side by side */
+    .pg-veo {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(12px, 1.6vw, 20px);
+    }
+    .pg-veo .pg-tile { aspect-ratio: 16 / 9; }
+    div.pg-tile { cursor: default; }
+
+    /* Archive Deconstructor: the white Margiela site in a light browser window, full width */
+    .pg-browser--light { background: #f4f3f0; }
+    .pg-browser--light .pg-browser__bar { background: #ebe9e5; border-bottom-color: rgba(0, 0, 0, 0.08); }
+    .pg-browser--light .pg-browser__bar i { background: rgba(0, 0, 0, 0.16); }
+    .pg-browser--light .pg-browser__url { background: rgba(0, 0, 0, 0.06); color: rgba(30, 26, 22, 0.62); }
+    .pg-browser--light .pg-browser__view { aspect-ratio: 16 / 10; }
+
+    @media (max-width: 760px) {
+      .pg-piece__head { grid-template-columns: 1fr; gap: 14px; align-items: start; }
+      .pg-feather { grid-template-columns: 1fr; gap: 28px; }
+      .pg-shop { grid-template-columns: 1fr; gap: 28px; }
+      .pg-veo { grid-template-columns: 1fr; gap: 28px; }
+      .pg-fig--glade, .pg-fig--panel { grid-column: auto; grid-row: auto; }
+      .pg-browser__bar { height: 30px; padding: 0 12px; gap: 6px; }
+      .pg-browser__bar i { width: 7px; height: 7px; }
+      .pg-browser__url { font-size: 10.5px; padding: 3px 12px; max-width: calc(100% - 112px); }
+      .pg-fig--panel .pg-tile { flex: none; aspect-ratio: 890 / 1080; }
+      .pg-cap { font-size: 12px; }
+      .pg-cap span:last-child { white-space: nowrap; }
+      .pg-feather .pg-tile--wind { flex: none; aspect-ratio: 1280 / 890; }
+      .pg-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 18px; justify-items: center; padding: 12px 4px 4px; }
+      .pg-card { width: 100%; max-width: 230px; margin: 0; }
+      /* drawing and vector side by side, the render full width under them */
+      .pg-steps { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
+      .pg-step--render { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pg-card, .pg-card__inner, .pg-tile video, .pg-tile img, .pg-step__frame { transition: none; }
+    }
+
+    /* Viewer: a full-screen look at a painting or a study */
+    .pg-viewer {
+      width: 100vw;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--cream);
+    }
+    .pg-viewer::backdrop { background: rgba(20, 8, 3, 0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .pg-viewer[open] { display: grid; place-items: center; }
+    .pg-viewer__fig {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin: 0;
+      padding: 72px 76px 28px;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .pg-viewer__img {
+      display: block;
+      max-width: min(92vw, 1600px);
+      max-height: calc(100dvh - 160px);
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+    }
+    .pg-viewer__cap {
+      margin: 0;
+      font-family: var(--font-franklin);
+      font-size: 14px;
+      color: rgba(241, 230, 210, 0.72);
+      text-align: center;
+    }
+    .pg-viewer__btn {
+      position: fixed;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 1px solid rgba(241, 230, 210, 0.3);
+      border-radius: 50%;
+      background: rgba(39, 15, 5, 0.6);
+      color: var(--cream);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .pg-viewer__btn:hover { background: rgba(231, 204, 154, 0.16); border-color: rgba(231, 204, 154, 0.8); }
+    .pg-viewer__close { top: 18px; right: 18px; }
+    .pg-viewer__prev { left: 18px; top: 50%; translate: 0 -50%; }
+    .pg-viewer__next { right: 18px; top: 50%; translate: 0 -50%; }
+    .pg-viewer__btn[hidden] { display: none; }
+    @media (max-width: 760px) {
+      .pg-viewer__fig { padding: 64px 12px 20px; }
+      .pg-viewer__prev, .pg-viewer__next { top: auto; bottom: 18px; translate: none; }
+    }
+    html.pg-lock { overflow: hidden; }
   </style>
 </head>
 <body>
@@ -103,6 +565,7 @@
     <a href="index.html" class="nav__logo">CHAR</a>
     <ul class="nav__links">
       <li><a href="work.html" aria-current="page">Work</a></li>
+      <li><a href="#playground">Play</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
@@ -113,7 +576,11 @@
       <div class="work-hero__inner">
         <p class="work-hero__label">Work</p>
         <h1 class="work-hero__title">All projects.</h1>
-        <p class="work-hero__text">Every case study in one place: product, spatial and assistive design, sculpture and 3D worlds.</p>
+        <p class="work-hero__text">Every case study in one place: product, spatial and assistive design, campaigns, sculpture and 3D worlds.</p>
+        <nav class="work-jump" aria-label="On this page">
+          <a href="#work">Case studies <span class="work-jump__count">06</span></a>
+          <a href="#playground">Playground <span class="work-jump__arrow" aria-hidden="true">↓</span></a>
+        </nav>
       </div>
     </header>
 
@@ -152,8 +619,7 @@
           </div>
           <!-- Her pencil sketches under a plum wash, the lamp video in the middle, and a gold
                vine that grows through the sketch over the length of the video. The vine is
-               drawn by the script at the end of the page, so every leaf and curl sprouts
-               from the stem. -->
+               drawn by cards.js, so every leaf and curl sprouts from the stem. -->
           <div class="case-card__img sd-stage">
             <svg class="sd-vine" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
               <defs>
@@ -202,6 +668,36 @@
           </div>
         </a>
 
+        <!-- Black Ambition: pale violet card, text left / The Deeper Bet building itself layer by layer on the indigo nebula -->
+        <a href="case-studies/black-ambition.html" class="case-card case-card--ba reveal">
+          <div class="case-card__text">
+            <h2 class="case-card__title">Black Ambition</h2>
+            <p class="case-card__desc">Five years of numbers, told as one image. Black Ambition asked me to rethink a dense infographic about their prize program, and now the numbers orbit an astronaut and the Earth.</p>
+            <div class="case-card__btns">
+              <span class="case-pill case-pill--filled">See Project</span>
+              <span class="case-pill case-pill--outline">Campaign Design</span>
+              <span class="case-pill case-pill--outline">Infographic</span>
+              <span class="case-pill case-pill--outline">Freelance</span>
+            </div>
+          </div>
+          <div class="case-card__img ba-stage" data-ba-stage>
+            <div class="ba-stage__frame">
+              <img src="BlackAmbition/card/1-base.webp" width="1120" height="630" loading="lazy" decoding="async" alt="" />
+              <img src="BlackAmbition/card/2-nebula.webp" width="1120" height="630" loading="lazy" decoding="async" alt="" />
+              <img src="BlackAmbition/card/3-color.webp" width="1120" height="630" loading="lazy" decoding="async" alt="" />
+              <img src="BlackAmbition/card/4-type.webp" width="1120" height="630" loading="lazy" decoding="async" alt="" />
+              <img class="is-on" src="BlackAmbition/card/5-data.webp" width="1120" height="630" loading="lazy" decoding="async" alt="The Deeper Bet infographic: five years of Black Ambition's numbers charted as constellations around an astronaut in front of the Earth." />
+            </div>
+            <ol class="ba-stage__steps" aria-hidden="true">
+              <li>Base</li>
+              <li>Nebula</li>
+              <li>Color</li>
+              <li>Type</li>
+              <li>Data</li>
+            </ol>
+          </div>
+        </a>
+
         <!-- Columbia Chronicle — light cream card, text left / app mockups right -->
         <a href="case-studies/columbia-chronicle.html" class="case-card case-card--chronicle reveal">
           <div class="case-card__text">
@@ -221,7 +717,215 @@
         </div>
       </div>
     </section>
+
+    <!-- ============ Playground ============
+         Unpaid work outside her day job, to explore and learn new tools: her photo notecards, The Mossy Glade (the 3D shop
+         that sells them), the Archive Deconstructor (Margiela data set), the feather painting
+         and its 3D salon, two Veo 3 films (Motion Studies), and a Design & Color study. Sources: /Volumes/Char01/Artwork,
+         Photo_art_cards and Color&Design; web copies in Playground/. -->
+    <section class="section playground" id="playground" aria-labelledby="pg-title">
+      <div class="container">
+        <header class="pg-head reveal">
+          <p class="pg-label">Playground</p>
+          <h2 class="pg-title" id="pg-title">Off the clock.</h2>
+          <p class="pg-intro">Work I do outside my day job, unpaid, to explore and learn new tools.</p>
+        </header>
+
+        <!-- Thinking of You: her photos printed as notecards, the note on the back -->
+        <article class="pg-piece" id="thinking-of-you" aria-labelledby="pg-cards">
+          <div class="pg-piece__head reveal">
+            <h3 class="pg-piece__title" id="pg-cards">Thinking of You</h3>
+            <div class="pg-piece__about">
+              <p>I took every one of these photos myself, in Argentina, Chicago and New Orleans, and printed them as notecards. Tap a card to turn it over.</p>
+              <p class="pg-piece__meta">Original Photography</p>
+            </div>
+          </div>
+          <div class="pg-cards reveal">
+            <button class="pg-card" type="button" aria-pressed="false" style="--r: -8deg; --y: 22px">
+              <span class="pg-card__inner">
+                <img class="pg-card__face pg-card__front" src="Playground/cards/argentina.webp" width="640" height="906" loading="lazy" decoding="async" alt="Notecard, Argentina 2024: red bougainvillea against a pale mountain." />
+                <img class="pg-card__face pg-card__back" src="Playground/cards/back-cream.webp" width="640" height="906" loading="lazy" decoding="async" alt="The back of the card: Thinking of You, and a short note of thanks." />
+              </span>
+            </button>
+            <button class="pg-card" type="button" aria-pressed="false" style="--r: -2.5deg; --y: 0px">
+              <span class="pg-card__inner">
+                <img class="pg-card__face pg-card__front" src="Playground/cards/chicago-garden.webp" width="640" height="906" loading="lazy" decoding="async" alt="Notecard, Chicago 2024: a willow and a white flowering tree beside blue water." />
+                <img class="pg-card__face pg-card__back" src="Playground/cards/back-cream.webp" width="640" height="906" loading="lazy" decoding="async" alt="The back of the card: Thinking of You, and a short note of thanks." />
+              </span>
+            </button>
+            <button class="pg-card" type="button" aria-pressed="false" style="--r: 3deg; --y: 6px">
+              <span class="pg-card__inner">
+                <img class="pg-card__face pg-card__front" src="Playground/cards/chicago-horse.webp" width="640" height="906" loading="lazy" decoding="async" alt="Notecard, Chicago 2024: a black and white horse beside a carriage under the trees." />
+                <img class="pg-card__face pg-card__back" src="Playground/cards/back-cream.webp" width="640" height="906" loading="lazy" decoding="async" alt="The back of the card: Thinking of You, and a short note of thanks." />
+              </span>
+            </button>
+            <button class="pg-card" type="button" aria-pressed="false" style="--r: 8.5deg; --y: 26px">
+              <span class="pg-card__inner">
+                <img class="pg-card__face pg-card__front" src="Playground/cards/new-orleans.webp" width="640" height="906" loading="lazy" decoding="async" alt="Notecard, New Orleans 2024: low sun through the branches of an old oak, on a gold border." />
+                <img class="pg-card__face pg-card__back" src="Playground/cards/back-gold.webp" width="640" height="906" loading="lazy" decoding="async" alt="The back of the card in gold leaf: Thinking of You, and a short note of thanks." />
+              </span>
+            </button>
+          </div>
+        </article>
+
+        <!-- The Mossy Glade: her print shop, built as a 3D place (Three.js + Shopify checkout).
+             Source: /Volumes/Char01/Print-website/mossy-glade. The loop was filmed frame by
+             frame in the live site; shop-ui.webp is a real screenshot of a card lifted. -->
+        <article class="pg-piece pg-piece--shop" id="the-mossy-glade" aria-labelledby="pg-shop">
+          <div class="pg-piece__head reveal">
+            <h3 class="pg-piece__title" id="pg-shop">The Mossy Glade</h3>
+            <div class="pg-piece__about">
+              <p>I didn't want my prints sitting in a grid, so I built the shop as a place: the cards rest in the moss beside a stream. Touch one and it lifts so you can turn it over and add it to your cart. Building it is how I learned to work with Claude and to integrate Shopify checkout.</p>
+              <p class="pg-piece__meta">3D Web · Claude · Shopify</p>
+              <a class="pg-link" href="https://charprintshop.vercel.app" target="_blank" rel="noopener">Enter the glade <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="pg-shop reveal">
+            <figure class="pg-fig pg-fig--glade">
+              <a class="pg-tile pg-browser" href="https://charprintshop.vercel.app" target="_blank" rel="noopener" aria-label="Enter The Mossy Glade, my print shop (opens in a new tab)">
+                <span class="pg-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="pg-browser__url">charprintshop.vercel.app</span></span>
+                <span class="pg-browser__view">
+                  <video src="Playground/shop/glade.mp4" poster="Playground/shop/glade.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true"></video>
+                </span>
+              </a>
+              <figcaption class="pg-cap"><span>Filmed in the live shop</span><span aria-hidden="true">↗</span></figcaption>
+            </figure>
+            <figure class="pg-fig pg-fig--panel">
+              <button class="pg-tile" type="button" data-view="Playground/shop/shop-ui.webp" data-caption="The Mossy Glade. A card lifted out of the moss, with its page beside it." aria-label="See the whole shop screen">
+                <img src="Playground/shop/shop-panel.webp" width="890" height="1080" loading="lazy" decoding="async" alt="The shop with the New Orleans card lifted: its price, paper and size, a button to turn it over, and Add to cart." />
+              </button>
+              <figcaption class="pg-cap"><span>Lift a card to buy it</span><span>Tap for the full screen</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Archive Deconstructor: the Maison Margiela /folders archive as an interactive data set.
+             Source: /Volumes/Char01/MM. Her first project with Claude Code, on a data set she was given:
+             the archive's photos, texts and data are not hers; the visualization is.
+             Filmed in the live site with a scripted mouse; the cursor is drawn from its logged path. -->
+        <article class="pg-piece" id="archive-deconstructor" aria-labelledby="pg-archive">
+          <div class="pg-piece__head reveal">
+            <h3 class="pg-piece__title" id="pg-archive">Archive Deconstructor</h3>
+            <div class="pg-piece__about">
+              <p>My first ever exploration with Claude Code, built on an existing data set: the Maison Margiela /folders archive. Its seven folders and 532 files are tied together with threads; pick one and its archive opens.</p>
+              <p class="pg-piece__meta"><span>First Claude Code Exploration</span> · <span>Existing Data Set</span></p>
+              <a class="pg-link" href="https://maison-margiela-data-set-charlesa.vercel.app" target="_blank" rel="noopener">Open the archive <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="pg-fig reveal">
+            <a class="pg-tile pg-browser pg-browser--light" href="https://maison-margiela-data-set-charlesa.vercel.app" target="_blank" rel="noopener" aria-label="Open the Archive Deconstructor (opens in a new tab)">
+              <span class="pg-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="pg-browser__url">maison-margiela-data-set-charlesa.vercel.app</span></span>
+              <span class="pg-browser__view">
+                <video src="Playground/archive/archive.mp4" poster="Playground/archive/archive.jpg" width="1920" height="1200" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </span>
+            </a>
+            <figcaption class="pg-cap"><span>Filmed in the live site</span><span aria-hidden="true">↗</span></figcaption>
+          </figure>
+        </article>
+
+        <!-- Feather: gouache and metallic Sharpie, rebuilt in 3D at feather-salon.vercel.app -->
+        <article class="pg-piece" id="feather" aria-labelledby="pg-feather">
+          <div class="pg-piece__head reveal">
+            <h3 class="pg-piece__title" id="pg-feather">Feather</h3>
+            <div class="pg-piece__about">
+              <p>I painted it in gouache and metallic Sharpie on watercolor paper. Then I rebuilt it in 3D and hung it in a sunlit Parisian salon.</p>
+              <p class="pg-piece__meta">Painting · 3D</p>
+              <a class="pg-link" href="https://feather-salon.vercel.app/" target="_blank" rel="noopener">Walk into the salon <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="pg-feather reveal">
+            <figure class="pg-fig">
+              <button class="pg-tile pg-tile--wind" type="button" data-view="Playground/feather/feather-painting.webp" data-caption="Feather. Gouache and metallic Sharpie on watercolor paper." aria-label="See the original painting">
+                <video src="Playground/feather/feather-wind.mp4" poster="Playground/feather/feather-wind.jpg" width="1280" height="890" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </button>
+              <figcaption class="pg-cap"><span>The painting, in the wind</span><span>Tap for the original</span></figcaption>
+            </figure>
+            <!-- the finished salon, filmed live: in close on the feather, out to the whole room, then Reset view -->
+            <figure class="pg-fig pg-fig--site">
+              <a class="pg-tile pg-browser pg-browser--light" href="https://feather-salon.vercel.app/" target="_blank" rel="noopener" aria-label="Walk into the Feather Salon (opens in a new tab)">
+                <span class="pg-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="pg-browser__url">feather-salon.vercel.app</span></span>
+                <span class="pg-browser__view">
+                  <video src="Playground/feather/salon-site.mp4" poster="Playground/feather/salon-site.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true"></video>
+                </span>
+              </a>
+              <figcaption class="pg-cap"><span>The finished salon, filmed live</span><span aria-hidden="true">↗</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Motion Studies: two short films made with Google Veo 3. The jewelry tile loops two of her
+             campaign clips (/Volumes/Char01/Downloads_2025: the box bursting with silk, the necklace
+             turning into the bracelet); the finished reel is on Instagram. Roots: her Veo 3 film
+             (Downloads, A094DEC3…mp4). -->
+        <article class="pg-piece" id="motion-studies" aria-labelledby="pg-veo">
+          <div class="pg-piece__head reveal">
+            <h3 class="pg-piece__title" id="pg-veo">Motion Studies</h3>
+            <div class="pg-piece__about">
+              <p>Two short films I directed with Google Veo 3: roots that twist into a wooden heart, and a faux jewelry campaign where the gems drift through silk.</p>
+              <p class="pg-piece__meta">Created with Google Veo 3</p>
+              <a class="pg-link" href="https://www.instagram.com/p/DMwuD8Isi-f/" target="_blank" rel="noopener">Watch the campaign <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="pg-veo reveal">
+            <figure class="pg-fig">
+              <div class="pg-tile">
+                <video src="Playground/veo/roots.mp4" poster="Playground/veo/roots.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Short film: moss-covered roots twist and knot into the shape of a heart."></video>
+              </div>
+              <figcaption class="pg-cap"><span>Roots into a heart</span><span>Created with Google Veo 3</span></figcaption>
+            </figure>
+            <figure class="pg-fig">
+              <a class="pg-tile" href="https://www.instagram.com/p/DMwuD8Isi-f/" target="_blank" rel="noopener" aria-label="Watch the faux jewelry campaign on Instagram (opens in a new tab)">
+                <video src="Playground/veo/jewelry.mp4" poster="Playground/veo/jewelry.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </a>
+              <figcaption class="pg-cap"><span>Faux jewelry campaign</span><span>Watch on Instagram <span aria-hidden="true">↗</span></span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Layering: Design & Color, Columbia College Chicago, fall 2025 -->
+        <article class="pg-piece" id="layering" aria-labelledby="pg-layering">
+          <div class="pg-piece__head reveal">
+            <h3 class="pg-piece__title" id="pg-layering">Layering</h3>
+            <div class="pg-piece__about">
+              <p>A study for my Design &amp; Color class: my original drawing, then the vector, then the full render in rocks on feathers.</p>
+              <p class="pg-piece__meta"><span>Columbia College Chicago</span> · <span>Fall 2025</span></p>
+            </div>
+          </div>
+          <ol class="pg-steps reveal">
+            <li>
+              <button class="pg-step__frame" type="button" data-view="Playground/layering/full/drawing.webp" data-group="layering" data-caption="01 The original drawing, in pencil." aria-label="Open 01, the original drawing">
+                <img src="Playground/layering/drawing.webp" width="900" height="853" loading="lazy" decoding="async" alt="Pencil drawing of three overlapping rings made of short strokes, on grey paper." />
+              </button>
+              <p class="pg-step__cap"><span class="pg-step__n">01</span>Drawing</p>
+            </li>
+            <li>
+              <button class="pg-step__frame" type="button" data-view="Playground/layering/full/vector.webp" data-group="layering" data-caption="02 The vector: the rings traced as dots." aria-label="Open 02, the vector">
+                <img src="Playground/layering/vector.webp" width="900" height="900" loading="lazy" decoding="async" alt="The same rings traced as a vector, in black dots on white." />
+              </button>
+              <p class="pg-step__cap"><span class="pg-step__n">02</span>Vector</p>
+            </li>
+            <li class="pg-step--render">
+              <button class="pg-step__frame" type="button" data-view="Playground/layering/full/render.webp" data-group="layering" data-caption="03 The full render: the rings in rocks on feathers." aria-label="Open 03, the full render">
+                <img src="Playground/layering/render.webp" width="1100" height="733" loading="lazy" decoding="async" alt="The full render: the three rings built from small dark rocks, resting on white feathers." />
+              </button>
+              <p class="pg-step__cap"><span class="pg-step__n">03</span>Render</p>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <!-- Viewer for the painting and the studies -->
+  <dialog class="pg-viewer" aria-label="Image viewer">
+    <figure class="pg-viewer__fig">
+      <img class="pg-viewer__img" src="" alt="" />
+      <figcaption class="pg-viewer__cap"></figcaption>
+    </figure>
+    <button class="pg-viewer__btn pg-viewer__close" type="button" aria-label="Close">✕</button>
+    <button class="pg-viewer__btn pg-viewer__prev" type="button" aria-label="Previous">←</button>
+    <button class="pg-viewer__btn pg-viewer__next" type="button" aria-label="Next">→</button>
+  </dialog>
 
   <!-- ============ Footer ============ -->
   <footer class="footer">
@@ -236,7 +940,7 @@
     </ul>
   </footer>
 
-  <script src="cards.js?v=20261129"></script>
+  <script src="cards.js?v=20261202"></script>
   <script>
     /* Cards fade and lift in as they reach the screen, like on the homepage */
     (function () {
@@ -249,6 +953,106 @@
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+    })();
+
+    /* The nav (and Safari's status bar colour) turns espresso once the Playground reaches it */
+    (function () {
+      var nav = document.querySelector('.nav'), pg = document.getElementById('playground');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (!nav || !pg) return;
+      var dark = null, queued = false;
+      function check() {
+        queued = false;
+        var d = pg.getBoundingClientRect().top < nav.offsetHeight / 2;
+        if (d === dark) return;
+        dark = d;
+        nav.classList.toggle('nav--dark', d);
+        if (meta) meta.setAttribute('content', d ? '#270f05' : '#f4ead3');
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      check();
+    })();
+
+    /* Playground videos loop only while they're on screen; with reduced motion the posters stay */
+    (function () {
+      var vids = document.querySelectorAll('.playground video');
+      if (!vids.length || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.3 });
+      Array.prototype.forEach.call(vids, function (v) { io.observe(v); });
+    })();
+
+    /* Notecards turn over on tap, and back again */
+    (function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.pg-card'), function (card) {
+        var front = card.querySelector('.pg-card__front');
+        function label() {
+          var flipped = card.classList.contains('is-flipped');
+          card.setAttribute('aria-label', (flipped ? 'Showing the back. ' : front.alt + ' ') + (flipped ? 'Turn it back over' : 'Turn it over'));
+        }
+        label();
+        card.addEventListener('click', function () {
+          var flipped = card.classList.toggle('is-flipped');
+          card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+          label();
+        });
+      });
+    })();
+
+    /* Viewer: the original painting and the Layering studies, one at a time.
+       Arrows (on screen or on the keyboard) step through a group; Esc or a tap outside closes. */
+    (function () {
+      var dlg = document.querySelector('.pg-viewer');
+      if (!dlg || typeof dlg.showModal !== 'function') return;
+      var img = dlg.querySelector('.pg-viewer__img'), cap = dlg.querySelector('.pg-viewer__cap');
+      var prev = dlg.querySelector('.pg-viewer__prev'), next = dlg.querySelector('.pg-viewer__next');
+      var items = [], at = 0, opener = null;
+      /* resolve photos against the stylesheet's folder (the site root), so they also load
+         where the page itself is served from a stand-in address, like the app's preview */
+      var css = document.querySelector('link[rel="stylesheet"]');
+      var root = css ? css.href.slice(0, css.href.lastIndexOf('/') + 1) : document.baseURI;
+      function full(p) { try { return new URL(p, root).href; } catch (e) { return p; } }
+      function render() {
+        var el = items[at], thumb = el.querySelector('img');
+        img.src = full(el.getAttribute('data-view'));
+        img.alt = thumb ? thumb.alt : (el.getAttribute('aria-label') || '');
+        cap.textContent = el.getAttribute('data-caption') || '';
+        prev.hidden = next.hidden = items.length < 2;
+      }
+      function open(el) {
+        var g = el.getAttribute('data-group');
+        items = g ? Array.prototype.slice.call(document.querySelectorAll('[data-view][data-group="' + g + '"]')) : [el];
+        at = Math.max(0, items.indexOf(el));
+        opener = el;
+        render();
+        document.documentElement.classList.add('pg-lock');
+        dlg.showModal();
+      }
+      function step(d) { if (items.length < 2) return; at = (at + d + items.length) % items.length; render(); }
+      Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (el) {
+        el.addEventListener('click', function () { open(el); });
+      });
+      dlg.querySelector('.pg-viewer__close').addEventListener('click', function () { dlg.close(); });
+      prev.addEventListener('click', function () { step(-1); });
+      next.addEventListener('click', function () { step(1); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('pg-viewer__fig')) dlg.close(); });
+      dlg.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      });
+      dlg.addEventListener('close', function () {
+        document.documentElement.classList.remove('pg-lock');
+        img.removeAttribute('src');
+        if (opener) opener.focus();
+      });
     })();
   </script>
 

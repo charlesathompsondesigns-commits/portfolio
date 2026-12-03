@@ -1469,6 +1469,100 @@ ul  { list-style: none; }
   .case-card--wwr .case-pill { padding: 0 13px; }
 }
 
+/* Black Ambition: pale violet glass, a light tint of Halcyon Purple. The stage is the
+   case study's deep indigo and blue nebula, with The Deeper Bet scene building itself in
+   a frame on top, layer by layer (base, nebula, colour, type, data), like "Built in
+   layers" in the case study. The timeline under the frame fills with each layer
+   (script in cards.js). */
+.case-card--ba {
+  background: rgba(224, 220, 245, 0.5);
+}
+.case-card--ba .ba-stage {
+  isolation: isolate;
+  background: #14163D url("BlackAmbition/nebula-blue.webp") center / cover no-repeat;
+}
+.ba-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse 64% 70% at 50% 46%, rgba(10, 10, 34, 0.55) 0%, rgba(10, 10, 34, 0.28) 70%, rgba(10, 10, 34, 0.42) 100%);
+  pointer-events: none;
+}
+.ba-stage__frame {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 45%;
+  translate: -50% -50%;
+  width: 84%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #07081a;
+  box-shadow: 0 0 0 1px rgba(196, 166, 255, 0.42), 0 24px 50px -16px rgba(4, 4, 20, 0.85), 0 0 70px -14px rgba(126, 68, 209, 0.6);
+}
+/* every layer up to the current one stays on, so each new one lands on top */
+.case-card__img .ba-stage__frame img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 0.6s var(--ease-out);
+}
+.case-card__img .ba-stage__frame img.is-on { opacity: 1; }
+.ba-stage__steps {
+  position: absolute;
+  z-index: 2;
+  left: 8%;
+  right: 8%;
+  bottom: 8%;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ba-stage__steps li {
+  position: relative;
+  flex: 1;
+  padding-top: 10px;
+  font-family: var(--font-franklin-medium);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(242, 243, 233, 0.42);
+  transition: color 0.4s ease;
+}
+.ba-stage__steps li::before,
+.ba-stage__steps li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+}
+.ba-stage__steps li::before { right: 0; background: rgba(242, 243, 233, 0.18); }
+.ba-stage__steps li::after { width: 0; background: #F2F3E9; }
+.ba-stage__steps li.is-done,
+.ba-stage__steps li.is-now { color: rgba(242, 243, 233, 0.88); }
+.ba-stage__steps li.is-done::after { width: 100%; }
+.ba-stage__steps li.is-now::after { animation: baStepFill var(--ba-step, 1300ms) linear forwards; }
+@keyframes baStepFill { to { width: 100%; } }
+@media (max-width: 900px) {
+  .case-card--ba .case-card__img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 600px) {
+  .case-card--ba .case-card__img { aspect-ratio: 1 / 1; }
+  .ba-stage__frame { width: 88%; top: 44%; border-radius: 11px; }
+  .ba-stage__steps { left: 6%; right: 6%; bottom: 9%; gap: 6px; }
+  .ba-stage__steps li { font-size: 9px; letter-spacing: 0.1em; }
+}
+@media (min-width: 901px) {
+  .case-card--ba .case-pill { padding: 0 13px; }
+}
+
 /* More work: hidden under "Explore the rest of my work". The rows trick animates
    the height; overflow is released once it has opened so card shadows aren't clipped. */
 .more-work {
