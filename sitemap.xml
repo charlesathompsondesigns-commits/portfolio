@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.thecharlesathompson.com/</loc>
     <lastmod>2026-12-03</lastmod>
@@ -14,6 +14,18 @@
     <loc>https://www.thecharlesathompson.com/about</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.thecharlesathompson.com/About/charlesa-thompson-portrait.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.thecharlesathompson.com/About/charlesa-thompson-staircase.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.thecharlesathompson.com/About/charlesa-thompson-staircase-above.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.thecharlesathompson.com/About/charlesa-thompson-red-carpet.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.thecharlesathompson.com/case-studies/braid</loc>
