@@ -1301,6 +1301,11 @@ ul  { list-style: none; }
 .case-card:hover .case-card__img video { transform: scale(1.03); }
 /* Project 808 card video: paper colour behind it so the first frame lands seamlessly */
 .case-card__img.is-paper { background: #F8F3E3; }
+/* The 808 reel is a tall (2:3) frame: the phones sit in a 16:9 band in the middle, with
+   the same paper continued above and below. Filling the panel by width keeps all three
+   phones in view at every panel shape from 2:3 to about 2:1. It sits absolutely so the
+   tall frame never sets the card's height. */
+.case-card--nascar .case-card__img video { position: absolute; inset: 0; }
 
 /* Projects: each card sits on its own brand colour. The homepage script
    measures the cards and writes the bands into --work-bands: brand olive
