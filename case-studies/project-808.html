@@ -3,8 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Project 808 — Charlesa Thompson</title>
-  <meta name="description" content="A self-initiated campaign and 3D concept for a creative manufacturing studio in Chicago. Strategy, visual design, and development case study by Charlesa Thompson." />
+  <title>Project 808: Campaign Site &amp; 3D Concept | Charlesa Thompson</title>
+  <meta name="description" content="A self-initiated campaign and 3D concept for a creative manufacturing studio in Chicago. Strategy, visual design and development by Charlesa Thompson." />
+  <!-- SEO: search and share -->
+  <link rel="canonical" href="https://www.thecharlesathompson.com/case-studies/project-808" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Charlesa Thompson" />
+  <meta property="og:title" content="Project 808: Campaign Site &amp; 3D Concept | Charlesa Thompson" />
+  <meta property="og:description" content="A self-initiated campaign and 3D concept for a creative manufacturing studio in Chicago. Strategy, visual design and development by Charlesa Thompson." />
+  <meta property="og:url" content="https://www.thecharlesathompson.com/case-studies/project-808" />
+  <meta property="og:image" content="https://www.thecharlesathompson.com/og/project-808.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Project 808 case study by Charlesa Thompson" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Project 808: Campaign Site &amp; 3D Concept | Charlesa Thompson" />
+  <meta name="twitter:description" content="A self-initiated campaign and 3D concept for a creative manufacturing studio in Chicago. Strategy, visual design and development by Charlesa Thompson." />
+  <meta name="twitter:image" content="https://www.thecharlesathompson.com/og/project-808.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Project 808", "headline": "Project 808: Campaign Site & 3D Concept", "description": "A self-initiated campaign and 3D concept for a creative manufacturing studio in Chicago. Strategy, visual design and development by Charlesa Thompson.", "url": "https://www.thecharlesathompson.com/case-studies/project-808", "image": "https://www.thecharlesathompson.com/og/project-808.jpg", "author": {"@type": "Person", "@id": "https://www.thecharlesathompson.com/#charlesa", "name": "Charlesa Thompson", "url": "https://www.thecharlesathompson.com/"}, "creator": {"@type": "Person", "@id": "https://www.thecharlesathompson.com/#charlesa", "name": "Charlesa Thompson", "url": "https://www.thecharlesathompson.com/"}}</script>
+  <!-- /SEO -->
   <meta name="theme-color" content="#dcdfb8" />
   <link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-16.png?v=3" type="image/png" sizes="16x16" />
@@ -235,6 +252,7 @@
     }
     /* no divider line above the stage, so the fade reads cleanly */
     .p808-reel-sec { border-bottom: 0; }
+    #series { scroll-margin-top: calc(var(--nav-height) + 24px); } /* About links here; keeps the badge clear of the nav */
     /* a pale paper glow behind the question keeps it readable over the sketch */
     .p808-hmw::before {
       content: "";
@@ -1232,7 +1250,7 @@
   </section>
 
   <!-- ============ THE VIDEO SERIES: all three parts side by side ============ -->
-  <section class="cs-section p808-reel-sec" aria-label="The video series">
+  <section class="cs-section p808-reel-sec" id="series" aria-label="The video series">
     <div class="cs-container">
       <div class="p808-series__head">
         <span class="cs-award">

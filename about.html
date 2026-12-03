@@ -3,8 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — Charlesa Thompson</title>
-  <meta name="description" content="Charlesa Thompson is a designer rooted in research, community, and craft — designing for connection across digital and physical experiences." />
+  <title>About | Charlesa Thompson, Designer &amp; Creative Technologist</title>
+  <meta name="description" content="Charlesa Thompson is a Chicago designer and creative technologist rooted in research, community and craft, designing across digital and physical experiences." />
+  <!-- SEO: search and share -->
+  <link rel="canonical" href="https://www.thecharlesathompson.com/about" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Charlesa Thompson" />
+  <meta property="og:title" content="About | Charlesa Thompson, Designer &amp; Creative Technologist" />
+  <meta property="og:description" content="Charlesa Thompson is a Chicago designer and creative technologist rooted in research, community and craft, designing across digital and physical experiences." />
+  <meta property="og:url" content="https://www.thecharlesathompson.com/about" />
+  <meta property="og:image" content="https://www.thecharlesathompson.com/og/about.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Charlesa Thompson on a curved staircase, beside the words Designing for Community" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About | Charlesa Thompson, Designer &amp; Creative Technologist" />
+  <meta name="twitter:description" content="Charlesa Thompson is a Chicago designer and creative technologist rooted in research, community and craft, designing across digital and physical experiences." />
+  <meta name="twitter:image" content="https://www.thecharlesathompson.com/og/about.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://www.thecharlesathompson.com/about#page", "url": "https://www.thecharlesathompson.com/about", "name": "About | Charlesa Thompson, Designer & Creative Technologist", "mainEntity": {"@id": "https://www.thecharlesathompson.com/#charlesa"}}, {"@type": "Person", "@id": "https://www.thecharlesathompson.com/#charlesa", "name": "Charlesa Thompson", "alternateName": "Char", "url": "https://www.thecharlesathompson.com/", "image": "https://www.thecharlesathompson.com/About/char-stairs-below.jpg", "jobTitle": ["Product Designer", "UX/UI Designer", "Creative Technologist"], "description": "Chicago product designer and creative technologist working across UX/UI, apps, 3D web and interactive objects. Her brand partnerships include a video series sponsored by Anthropic, the team behind Claude.", "sponsor": {"@type": "Organization", "name": "Anthropic", "url": "https://www.anthropic.com"}, "address": {"@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL", "addressCountry": "US"}, "knowsAbout": ["Product design", "UX design", "UI design", "Creative technology", "Interaction design", "3D web design", "Design research", "Assistive technology"], "sameAs": ["https://www.instagram.com/charlesa.xo/", "https://www.linkedin.com/in/charlesa-thompson-4a4436240"]}]}</script>
+  <!-- /SEO -->
   <meta name="theme-color" content="#f4ead3" />
   <link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-16.png?v=3" type="image/png" sizes="16x16" />
@@ -267,7 +284,8 @@
       color: rgba(0,0,0,0.55);
     }
     .about-piece__copy p + p { margin-top: 0.8em; }
-    .about-piece__copy a {
+    .about-piece__copy a,
+    .about-body a {
       color: inherit;
       text-decoration: underline;
       text-decoration-color: rgba(39, 15, 5, 0.35);
@@ -275,7 +293,8 @@
       text-underline-offset: 0.18em;
       transition: text-decoration-color 0.2s ease;
     }
-    .about-piece__copy a:hover { text-decoration-color: var(--brown); }
+    .about-piece__copy a:hover,
+    .about-body a:hover { text-decoration-color: var(--brown); }
     @media (max-width: 760px) {
       .about-piece__text { grid-template-columns: 1fr; align-items: start; }
       .about-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -907,6 +926,14 @@
           </li>
         </ul>
         <a class="about-pg__more reveal" href="work.html#playground">Step into the Playground <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- ============ Brand Partnerships ============ -->
+    <section class="about-section">
+      <div class="about-section__inner about-body">
+        <h2 class="about-section__heading reveal">Brand Partnerships</h2>
+        <p class="reveal">I also make sponsored content with brands. My first partnership was a three-part Instagram series sponsored by Anthropic, the team behind Claude, following my makerspace concept, <a href="case-studies/project-808.html#series">Project 808</a>.</p>
       </div>
     </section>
 
