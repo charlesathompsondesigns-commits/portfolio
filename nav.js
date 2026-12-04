@@ -94,99 +94,10 @@
     if (!fillsScreen()) measure();
   }
 
-  /* Glass chrome, the Project 808 way, for pages whose <body> has data-chrome
-     ("r, g, b": the page colour). The nav starts as solid page colour at the
-     top and clears into frosted glass (styles.css); a matching frosted edge
-     rises from the bottom of the screen on phones. Safari on iPhone (iOS 26+)
-     ignores theme-color and paints its status bar and address bar from solid
-     fixed strips touching the screen edges, so two 12px strips (4px on screen)
-     carry the same colour and the bars meet the glass with no line.
-     Every scroll frame, the colour under the nav and under the bottom edge is
-     read and written to --chrome-top / --chrome-bottom on <html>, so the nav,
-     the edge and Safari's bars follow the background with no lag. Colour comes
-     from the elements in data-chrome-regions (their background colour) where
-     they cover that point, else window.chromeColourAt(pageY) if the page has
-     one (the homepage gradient), else the page colour. The nav gets is-light
-     over light colours and nav--dark over dark ones, for the ink. */
-  function glassChrome(nav) {
-    var body = document.body;
-    var spec = body && body.getAttribute('data-chrome');
-    if (!spec) return;
-    var root = document.documentElement;
-    var meta = document.querySelector('meta[name="theme-color"]');
-    var base = spec.split(',').map(parseFloat);
-    var sel = body.getAttribute('data-chrome-regions');
-    var regions = sel ? Array.prototype.slice.call(document.querySelectorAll(sel)) : [];
-
-    function add(cls) {
-      var el = document.createElement('div');
-      el.className = cls;
-      el.setAttribute('aria-hidden', 'true');
-      return el;
-    }
-    var after = nav.nextSibling;
-    [add('chrome-strip'), add('chrome-strip chrome-strip--bottom'), add('chrome-edge')].forEach(function (el) {
-      nav.parentNode.insertBefore(el, after);
-    });
-
-    function rgbOf(css) {
-      var m = /rgba?\(([^)]+)\)/.exec(css || '');
-      if (!m) return null;
-      var v = m[1].split(',').map(parseFloat);
-      return (v.length > 3 && v[3] < 0.5) ? null : v.slice(0, 3);
-    }
-    function colourAt(viewY) {
-      for (var i = 0; i < regions.length; i++) {
-        var r = regions[i].getBoundingClientRect();
-        if (viewY >= r.top && viewY < r.bottom) {
-          var c = rgbOf(getComputedStyle(regions[i]).backgroundColor);
-          if (c) return c;
-        }
-      }
-      if (typeof window.chromeColourAt === 'function') {
-        var p = window.chromeColourAt(viewY + (window.scrollY || window.pageYOffset));
-        if (p) return p;
-      }
-      return base;
-    }
-    /* the softer shade the glass clears into: a touch lighter, as on 808 */
-    function lift(c) {
-      var lum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
-      return c.map(function (v) { return lum > 0.5 ? v + (255 - v) * 0.25 : Math.min(255, v * 1.2); });
-    }
-    function str(c) { return c.map(Math.round).join(', '); }
-    function hex(c) { return '#' + c.map(function (v) { return ('0' + Math.round(v).toString(16)).slice(-2); }).join(''); }
-
-    var lastKey = '', queued = false;
-    function update() {
-      queued = false;
-      var push = parseFloat(getComputedStyle(root).getPropertyValue('--bar-push')) || 0;
-      var top = colourAt(push + nav.offsetHeight / 2);
-      var bottom = colourAt(window.innerHeight - 20);
-      var key = str(top) + '|' + str(bottom);
-      if (key === lastKey) return;
-      lastKey = key;
-      root.style.setProperty('--chrome-top', str(top));
-      root.style.setProperty('--chrome-top-lift', str(lift(top)));
-      root.style.setProperty('--chrome-bottom', str(bottom));
-      root.style.setProperty('--chrome-bottom-lift', str(lift(bottom)));
-      var light = (0.2126 * top[0] + 0.7152 * top[1] + 0.0722 * top[2]) / 255 > 0.55;
-      nav.classList.toggle('is-light', light);
-      nav.classList.toggle('nav--dark', !light);
-      if (meta) meta.setAttribute('content', hex(top));
-    }
-    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', function () { lastKey = ''; queue(); });
-    window.addEventListener('load', function () { lastKey = ''; queue(); });
-    update();
-  }
-
   function init() {
     var nav = document.querySelector('.nav');
     if (!nav) return;
     keepBelowBrowserBar(nav);
-    glassChrome(nav);
     var links = nav.querySelector('.nav__links');
     if (!links) return;
 

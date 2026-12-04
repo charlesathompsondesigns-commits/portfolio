@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Work | Charlesa Thompson, Product &amp; UX/UI Designer</title>
   <meta name="description" content="Case studies by Chicago designer and creative technologist Charlesa Thompson: UX/UI and product design, campaigns, assistive tech, sculpture and 3D web." />
   <!-- SEO: search and share -->
@@ -28,8 +28,8 @@
   <link rel="icon" href="/icon-192.png?v=3" type="image/png" sizes="192x192" />
   <link rel="shortcut icon" href="/favicon.ico?v=3" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="styles.css?v=20261203-3" />
-  <script defer src="nav.js?v=20261203-3"></script>
+  <link rel="stylesheet" href="styles.css?v=20261203" />
+  <script defer src="nav.js?v=20261119-2"></script>
   <style>
     /* ========================================================
        Work page: the full catalog of case studies, on the About
@@ -106,16 +106,31 @@
     .work-list .case-stack { gap: clamp(88px, 11vh, 160px); }
     #work, #playground { scroll-margin-top: var(--nav-height); }
 
-    /* ── Glass nav and Safari's bars: the shared 808 treatment (styles.css,
-       nav.js). Cream, turning espresso while the Playground or the footer is
-       under the nav (or under the bottom edge, for the bottom glass). ── */
-    :root {
-      --chrome-top: 244, 234, 211;
-      --chrome-top-lift: 248, 240, 222;
-      --chrome-bottom: 244, 234, 211;
-      --chrome-bottom-lift: 248, 240, 222;
-      --chrome-open: 246, 237, 216;  /* the cream phone menu */
+    /* ── Glass nav, like Braid and 808: starts at exactly the page colour (what
+       Safari paints behind the status bar) and clears into frosted glass, with
+       dark ink and a soft blurred fade instead of a hard edge. ── */
+    .nav {
+      background: linear-gradient(180deg, rgb(244, 234, 211) 0%, rgba(244, 234, 211, 0.82) 35%, rgba(248, 240, 222, 0.5) 100%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 0;
+      box-shadow: none;
     }
+    .nav::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 22px;
+      background: linear-gradient(180deg, rgba(248, 240, 222, 0.5) 0%, rgba(248, 240, 222, 0) 100%);
+      -webkit-backdrop-filter: blur(10px) saturate(160%);
+      backdrop-filter: blur(10px) saturate(160%);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .nav.is-open::after { opacity: 0; }
     .nav__logo,
     .nav__links a,
     .nav__toggle { color: var(--brown); }
@@ -128,7 +143,11 @@
       .nav__links li { border-bottom-color: rgba(39, 15, 5, 0.14); }
       .nav.is-open { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
-    /* Over the Playground and the footer (espresso) nav.js adds nav--dark: cream ink */
+    /* Over the Playground the nav turns to the same espresso glass, with cream ink */
+    .nav.nav--dark {
+      background: linear-gradient(180deg, rgb(39, 15, 5) 0%, rgba(39, 15, 5, 0.8) 40%, rgba(39, 15, 5, 0.5) 100%);
+    }
+    .nav.nav--dark::after { background: linear-gradient(180deg, rgba(39, 15, 5, 0.5) 0%, rgba(39, 15, 5, 0) 100%); }
     .nav.nav--dark .nav__logo,
     .nav.nav--dark .nav__toggle { color: var(--cream); }
     @media (min-width: 721px) {
@@ -556,7 +575,7 @@
     html.pg-lock { overflow: hidden; }
   </style>
 </head>
-<body data-chrome="244, 234, 211" data-chrome-regions="#playground, .footer">
+<body>
 
   <!-- ============ Shared Nav ============ -->
   <nav class="nav" aria-label="Primary">
@@ -953,6 +972,25 @@
       Array.prototype.forEach.call(els, function (el) { io.observe(el); });
     })();
 
+    /* The nav (and Safari's status bar colour) turns espresso once the Playground reaches it */
+    (function () {
+      var nav = document.querySelector('.nav'), pg = document.getElementById('playground');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (!nav || !pg) return;
+      var dark = null, queued = false;
+      function check() {
+        queued = false;
+        var d = pg.getBoundingClientRect().top < nav.offsetHeight / 2;
+        if (d === dark) return;
+        dark = d;
+        nav.classList.toggle('nav--dark', d);
+        if (meta) meta.setAttribute('content', d ? '#270f05' : '#f4ead3');
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      check();
+    })();
 
     /* Playground videos loop only while they're on screen; with reduced motion the posters stay */
     (function () {
