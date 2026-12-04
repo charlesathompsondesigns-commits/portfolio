@@ -341,8 +341,13 @@ ul  { list-style: none; }
   .nav__toggle { position: relative; z-index: 2; }
   .nav__toggle { position: absolute; }
 
-  /* Full-screen overlay menu */
+  /* Full-screen overlay menu. While closed it's display: none, not just
+     invisible: Safari on iOS 26+ reads fixed layers touching the screen edges
+     to colour its status bar and address bar, and picked up this dark menu
+     even at opacity 0. allow-discrete keeps the fade out before it goes, and
+     @starting-style (below) fades it in. */
   .nav__links {
+    display: none;
     position: fixed;
     inset: 0;
     z-index: 1;
@@ -358,7 +363,8 @@ ul  { list-style: none; }
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.28s var(--ease-in-out), visibility 0s linear 0.28s;
+    transition: opacity 0.28s var(--ease-in-out), visibility 0s linear 0.28s, display 0s linear 0.28s;
+    transition-behavior: allow-discrete;
   }
   .nav__links li {
     width: 100%;
@@ -383,12 +389,18 @@ ul  { list-style: none; }
     -webkit-backdrop-filter: none;
   }
   .nav.is-open .nav__links {
+    display: flex;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transition: opacity 0.28s var(--ease-in-out), visibility 0s;
+    transition: opacity 0.28s var(--ease-in-out), visibility 0s, display 0s;
+    transition-behavior: allow-discrete;
   }
   .nav.is-open .nav__links li { opacity: 1; transform: none; }
+  @starting-style {
+    .nav.is-open .nav__links { opacity: 0; }
+    .nav.is-open .nav__links li { opacity: 0; transform: translateY(14px); }
+  }
   .nav.is-open .nav__links li:nth-child(1) { transition-delay: 0.06s; }
   .nav.is-open .nav__links li:nth-child(2) { transition-delay: 0.12s; }
   .nav.is-open .nav__links li:nth-child(3) { transition-delay: 0.18s; }

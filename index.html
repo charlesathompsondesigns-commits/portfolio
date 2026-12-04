@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Charlesa Thompson | Product Designer &amp; Creative Technologist</title>
   <meta name="description" content="Charlesa Thompson is a Chicago product designer and creative technologist working across UX/UI, apps, 3D web and interactive objects." />
   <!-- SEO: search and share -->
@@ -29,27 +29,42 @@
   <link rel="shortcut icon" href="/favicon.ico?v=3" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
   <link rel="preconnect" href="https://www.thecharlesathompson.com" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261203" />
+  <link rel="stylesheet" href="styles.css?v=20261203-2" />
   <script defer src="nav.js?v=20261119-2"></script>
   <script defer src="contact.js"></script>
   <style>
     /* Glass nav: it takes the colour of whatever section is behind it (set by the
        script at the end of the page), blurs what scrolls underneath, and switches
-       to dark ink over light sections. Safari on iOS colours the status bar from
-       a solid bar pinned to the top of the screen, or the page's base colour, so
-       the script keeps both in step too: no heavy band.
+       to dark ink over light sections.
+       Safari on iPhone (iOS 26 and later) ignores theme-color. It colours the
+       status bar and the address bar from a solid fixed strip touching the top
+       or bottom edge of the screen: at least 3px tall (12px to be safe), at
+       least 80% wide, a plain colour (no gradient, no transparency). So two
+       12px strips sit mostly off screen (4px shows, the same colour as the page
+       behind it) and the script recolours them as you scroll. No transition:
+       Safari keeps the colour on screen when scrolling stops, so it must
+       already be the final one. The bottom strip is for touch screens only.
        The base colour sits on body, not html, so the body gradient still paints
-       underneath everything and the Projects bands stay visible over it. */
+       underneath everything and the Projects bands stay visible over it.
+       viewport-fit=cover lets the page run under the address bar; the gutter
+       grows to clear the Dynamic Island in landscape (0 in portrait). */
+    :root { --gutter: max(clamp(24px, 5vw, 80px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
     body { background-color: rgb(20, 12, 8); }
     .nav-tint {
       position: fixed;
-      top: 0;
+      top: -8px;
       left: 0;
       right: 0;
-      height: 2px;
+      height: 12px;
       z-index: 101;
       background-color: rgb(20, 12, 8);
-      transition: background-color 0.2s linear;
+      pointer-events: none;
+    }
+    .nav-tint--bottom { top: auto; bottom: -8px; display: none; }
+    @supports (-webkit-touch-callout: none) {
+      @media (hover: none) and (pointer: coarse) {
+        .nav-tint--bottom { display: block; }
+      }
     }
     .nav.is-open ~ .nav-tint { background-color: rgb(28, 16, 10); }
     .nav {
@@ -608,6 +623,10 @@
       tint.className = 'nav-tint';
       tint.setAttribute('aria-hidden', 'true');
       nav.parentNode.insertBefore(tint, nav.nextSibling);
+      var tintBottom = document.createElement('div');
+      tintBottom.className = 'nav-tint nav-tint--bottom';
+      tintBottom.setAttribute('aria-hidden', 'true');
+      nav.parentNode.insertBefore(tintBottom, tint.nextSibling);
       var stops = [];
       function readStops() {
         var bg = getComputedStyle(document.body).backgroundImage, re = /rgba?\(([^)]+)\)\s+([\d.]+)%/g, m;
@@ -648,15 +667,18 @@
         var y = window.scrollY || window.pageYOffset;
         var push = parseFloat(getComputedStyle(root).getPropertyValue('--bar-push')) || 0;  /* nav sits lower in Mac fullscreen */
         var c = colourAt(y + push + nav.offsetHeight / 2), top = colourAt(y + 1);
-        var key = c.map(Math.round).join() + '|' + top.map(Math.round).join();
+        var bottom = colourAt(y + window.innerHeight - 2);
+        var key = c.map(Math.round).join() + '|' + top.map(Math.round).join() + '|' + bottom.map(Math.round).join();
         if (key === lastKey) return;
         lastKey = key;
         nav.style.setProperty('--nav-rgb', c.map(Math.round).join(', '));
         var lum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
         nav.classList.toggle('is-light', lum > 0.55);
         var topCss = 'rgb(' + top.map(Math.round).join(', ') + ')';
+        var open = nav.classList.contains('is-open');
         document.body.style.backgroundColor = topCss;
-        tint.style.backgroundColor = nav.classList.contains('is-open') ? '' : topCss;
+        tint.style.backgroundColor = open ? '' : topCss;
+        tintBottom.style.backgroundColor = open ? '' : 'rgb(' + bottom.map(Math.round).join(', ') + ')';
         if (meta) meta.setAttribute('content', hex(top));
       }
       var queued = false;
