@@ -134,7 +134,14 @@
   --bar-push: 0px;
   --bar-slide: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   --max-w: 1280px;
-  --gutter: clamp(24px, 5vw, 80px);
+  /* grows to clear the Dynamic Island in landscape on pages with
+     viewport-fit=cover; the insets are 0 everywhere else */
+  --gutter: max(clamp(24px, 5vw, 80px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  /* Glass chrome starting colours (pages override; nav.js keeps them live) */
+  --chrome-top: 251, 246, 232;
+  --chrome-top-lift: 252, 249, 238;
+  --chrome-bottom: 251, 246, 232;
+  --chrome-bottom-lift: 252, 249, 238;
 
   /* Motion */
   --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
@@ -408,6 +415,94 @@ ul  { list-style: none; }
 }
 @media (max-width: 720px) and (prefers-reduced-motion: reduce) {
   .nav__links li { transform: none; transition: opacity 0.2s linear; }
+}
+
+
+/* ============================================================
+   Glass chrome, the Project 808 way (pages with data-chrome on <body>)
+   nav.js keeps --chrome-top (colour under the nav) and --chrome-bottom
+   (colour under the bottom of the screen) in step with the page as you
+   scroll; each page sets its starting colours. The nav is solid colour at
+   the very top, where Safari's status bar meets it, and clears into frosted
+   glass with a soft blurred fade below. On phones a matching frosted edge
+   rises from the bottom, under Safari's address bar. The two strips are what
+   Safari reads for its bar colour: 4px of each shows, the same colour as the
+   glass beside it. No transitions: the colour must never trail the scroll.
+   ============================================================ */
+body[data-chrome] .nav {
+  background: linear-gradient(180deg,
+    rgb(var(--chrome-top)) 0%,
+    rgba(var(--chrome-top), 0.82) 35%,
+    rgba(var(--chrome-top-lift), 0.5) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 0;
+  box-shadow: none;
+}
+body[data-chrome] .nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 22px;
+  background: linear-gradient(180deg, rgba(var(--chrome-top-lift), 0.5) 0%, rgba(var(--chrome-top-lift), 0) 100%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  pointer-events: none;
+}
+body[data-chrome] .nav.is-open::after { opacity: 0; }
+body[data-chrome] .nav.is-light:not(.is-open) .nav__logo,
+body[data-chrome] .nav.is-light:not(.is-open) .nav__links a,
+body[data-chrome] .nav.is-light:not(.is-open) .nav__toggle { color: var(--brown); }
+.chrome-strip {
+  position: fixed;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  z-index: 101;
+  background-color: rgb(var(--chrome-top));
+  pointer-events: none;
+}
+.chrome-strip--bottom {
+  top: auto;
+  bottom: -8px;
+  display: none;
+  background-color: rgb(var(--chrome-bottom));
+}
+/* phone menu open: the bars take the menu's colour */
+body[data-chrome] .nav.is-open ~ .chrome-strip { background-color: rgb(var(--chrome-open, 28, 16, 10)); }
+.chrome-edge { display: none; }
+@media (max-width: 900px) {
+  .chrome-strip--bottom { display: block; }
+  .chrome-edge {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    height: calc(40px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(0deg,
+      rgb(var(--chrome-bottom)) 0%,
+      rgba(var(--chrome-bottom), 0.7) 35%,
+      rgba(var(--chrome-bottom-lift), 0) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+    -webkit-mask-image: linear-gradient(0deg, #000 45%, transparent 100%);
+    mask-image: linear-gradient(0deg, #000 45%, transparent 100%);
+    pointer-events: none;
+  }
+}
+@media (max-width: 720px) {
+  body[data-chrome] .nav.is-open {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 
