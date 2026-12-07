@@ -205,6 +205,24 @@
     }
     .about-body p + p { margin-top: 1.1em; }
 
+    /* Headed text sections: the heading takes the left column and the text the
+       right, so the words use the page's width instead of leaving it empty
+       (same split as the Playground head and the contact block). Stacks on phones. */
+    @media (min-width: 900px) {
+      .about-split {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: clamp(48px, 6vw, 112px);
+        align-items: start;
+      }
+      .about-split > .about-section__heading { grid-column: 1; grid-row: 1 / span 8; margin-bottom: 0; }
+      .about-split > :not(.about-section__heading) { grid-column: 2; }
+      .about-split > p:first-of-type { padding-top: 0.55em; }
+      .about-split > .rate-card-btn { justify-self: start; }
+      .about-split--lead > p:first-of-type { grid-column: 1; padding-top: 0; }
+      .about-split--lead > p + p { grid-column: 2; margin-top: 0; }
+    }
+
     /* Divider between sections */
     .about-rule {
       max-width: var(--max-w);
@@ -222,8 +240,8 @@
     .about-piece + .about-piece { margin-top: clamp(64px, 8vw, 112px); }
     .about-piece__text {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 14px clamp(24px, 4vw, 64px);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); /* same columns as .about-split */
+      gap: 14px clamp(48px, 6vw, 112px);
       align-items: end;
       margin-bottom: clamp(20px, 2.4vw, 32px);
     }
@@ -251,7 +269,7 @@
       font-size: clamp(17px, 1.4vw, 20px);
       line-height: 1.6;
       color: rgba(0,0,0,0.82);
-      max-width: 46ch;
+      max-width: 62ch;
     }
     .about-strip { display: flex; gap: clamp(10px, 1.4vw, 18px); }
     .about-shot { margin: 0; flex: var(--r) 1 0; min-width: 0; }
@@ -759,7 +777,7 @@
 
     <!-- ============ Body 1 ============ -->
     <section class="about-section">
-      <div class="about-section__inner about-body">
+      <div class="about-section__inner about-body about-split about-split--lead">
         <p class="reveal">That early curiosity shaped the way I design today: I start with research, listen closely, and build from real community needs.</p>
         <p class="reveal reveal-delay-1">I love collaborating with engineers, creatives, and founders to turn loose ideas into polished, dependable experiences that people actually enjoy using.</p>
       </div>
@@ -785,7 +803,7 @@
 
     <!-- ============ Body 2 — Why ============ -->
     <section class="about-section">
-      <div class="about-section__inner about-body">
+      <div class="about-section__inner about-body about-split">
         <h2 class="about-section__heading reveal">Why I Do This Work</h2>
         <p class="reveal">I do this work because design gives me a way to support people and create real moments of connection. Even something as simple as making holiday cards becomes a way to share care and bring joy into someone&rsquo;s day. My practice has always been rooted in creating things that make people feel considered, whether the medium is digital, physical, or part of a larger community effort.</p>
         <p class="reveal reveal-delay-1">That intention is a big part of why I helped build Braid. Our goal is to give people access to textured hair education, create pathways for learning, and make a space where the community feels represented and empowered. I am committed to work that opens doors and makes information more accessible. Braid is one example of how design can create impact in people&rsquo;s lives, and it continues to shape the kind of designer I want to be.</p>
@@ -794,7 +812,7 @@
 
     <!-- ============ Brand Partnerships ============ -->
     <section class="about-section">
-      <div class="about-section__inner about-body">
+      <div class="about-section__inner about-body about-split">
         <h2 class="about-section__heading reveal">Brand Partnerships</h2>
         <p class="reveal">I also make sponsored content with brands. My first partnership was a three-part Instagram series sponsored by Anthropic, the team behind Claude, following my makerspace concept, <a href="case-studies/project-808.html#series">Project 808</a>.</p>
         <a class="rate-card-btn reveal" href="About/Charlesa-Thompson_Media-Kit-and-Rates_2027.pdf" download="Charlesa-Thompson_Media-Kit-and-Rates_2027.pdf">Download my rate card here <span class="rate-card-btn__chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m6.5 11 5.5 5.5 5.5-5.5"/><path d="M5 20h14"/></svg></span></a>
@@ -806,7 +824,7 @@
          Originals: /Volumes/Char01/Portfolio/Port photos -->
     <section class="about-section about-beyond" aria-labelledby="beyond-title">
       <div class="about-section__inner">
-        <header class="about-beyond__head about-body">
+        <header class="about-beyond__head about-body about-split">
           <h2 class="about-section__heading reveal" id="beyond-title">Beyond the Screen</h2>
           <p class="reveal">Some of my work you can stand in: two sets I co-designed with other Chicago artists, and the table where I sell my own art. I wasn&rsquo;t paid for either set. They&rsquo;re just two I was proud to contribute to.</p>
         </header>
@@ -983,7 +1001,7 @@
 
     <!-- ============ What Comes Next ============ -->
     <section class="about-section">
-      <div class="about-section__inner about-body">
+      <div class="about-section__inner about-body about-split">
         <h2 class="about-section__heading reveal">What Comes Next</h2>
         <p class="reveal">I&rsquo;m stepping into a new chapter where I can grow my craft, expand my technical skills, and take on work that challenges me to think bigger. My focus is on building stronger digital products, deepening my design research practice, and continuing to create experiences that serve real people. I&rsquo;m exploring opportunities in product design, community-centered tech, and creative collaboration, and I&rsquo;m excited to connect with teams and partners who value intention, curiosity, and impact.</p>
       </div>
