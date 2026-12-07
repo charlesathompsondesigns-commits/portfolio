@@ -636,6 +636,49 @@
       border-color: var(--brown);
     }
 
+    /* Brand Partnerships: download the media kit and rate card */
+    .about-body a.rate-card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: clamp(28px, 3.5vw, 40px);
+      min-height: 56px;
+      padding: 7px 7px 7px 26px;
+      border-radius: 999px;
+      background: var(--black);
+      border: 1px solid rgba(231, 204, 154, 0.55);
+      color: var(--cream);
+      font-family: var(--font-franklin-medium);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      box-shadow: 0 0 0 1px rgba(214, 160, 128, 0.18), 0 0 30px -4px rgba(226, 160, 120, 0.55), 0 10px 24px rgba(39, 15, 5, 0.18);
+      transition: transform 0.25s var(--ease-out), background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .rate-card-btn__chip {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--brown);
+      transition: transform 0.3s var(--ease-out);
+    }
+    .rate-card-btn__chip svg { width: 18px; height: 18px; }
+    .about-body a.rate-card-btn:hover {
+      transform: translateY(-2px);
+      background: var(--brown);
+      box-shadow: 0 0 0 1px rgba(214, 160, 128, 0.3), 0 0 40px -2px rgba(226, 160, 120, 0.7), 0 14px 30px rgba(39, 15, 5, 0.22);
+    }
+    .about-body a.rate-card-btn:hover .rate-card-btn__chip { transform: translateY(2px); }
+    .about-body a.rate-card-btn:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      .about-body a.rate-card-btn, .rate-card-btn__chip { transition: none; }
+    }
+
     /* ── Glass nav, like Braid and 808: starts at exactly the page colour (what
        Safari paints behind the status bar) and clears into frosted glass, with
        dark ink and a soft blurred fade instead of a hard edge. ── */
@@ -746,6 +789,15 @@
         <h2 class="about-section__heading reveal">Why I Do This Work</h2>
         <p class="reveal">I do this work because design gives me a way to support people and create real moments of connection. Even something as simple as making holiday cards becomes a way to share care and bring joy into someone&rsquo;s day. My practice has always been rooted in creating things that make people feel considered, whether the medium is digital, physical, or part of a larger community effort.</p>
         <p class="reveal reveal-delay-1">That intention is a big part of why I helped build Braid. Our goal is to give people access to textured hair education, create pathways for learning, and make a space where the community feels represented and empowered. I am committed to work that opens doors and makes information more accessible. Braid is one example of how design can create impact in people&rsquo;s lives, and it continues to shape the kind of designer I want to be.</p>
+      </div>
+    </section>
+
+    <!-- ============ Brand Partnerships ============ -->
+    <section class="about-section">
+      <div class="about-section__inner about-body">
+        <h2 class="about-section__heading reveal">Brand Partnerships</h2>
+        <p class="reveal">I also make sponsored content with brands. My first partnership was a three-part Instagram series sponsored by Anthropic, the team behind Claude, following my makerspace concept, <a href="case-studies/project-808.html#series">Project 808</a>.</p>
+        <a class="rate-card-btn reveal" href="About/Charlesa-Thompson_Media-Kit-and-Rates_2027.pdf" download="Charlesa-Thompson_Media-Kit-and-Rates_2027.pdf">Download my rate card here <span class="rate-card-btn__chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m6.5 11 5.5 5.5 5.5-5.5"/><path d="M5 20h14"/></svg></span></a>
       </div>
     </section>
 
@@ -926,14 +978,6 @@
           </li>
         </ul>
         <a class="about-pg__more reveal" href="work.html#playground">Step into the Playground <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    <!-- ============ Brand Partnerships ============ -->
-    <section class="about-section">
-      <div class="about-section__inner about-body">
-        <h2 class="about-section__heading reveal">Brand Partnerships</h2>
-        <p class="reveal">I also make sponsored content with brands. My first partnership was a three-part Instagram series sponsored by Anthropic, the team behind Claude, following my makerspace concept, <a href="case-studies/project-808.html#series">Project 808</a>.</p>
       </div>
     </section>
 
