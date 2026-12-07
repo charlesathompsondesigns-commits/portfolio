@@ -52,6 +52,26 @@
       transition: background-color 0.2s linear;
     }
     .nav.is-open ~ .nav-tint { background-color: rgb(28, 16, 10); }
+    /* iPhone and iPad. Safari paints its own flat colour behind the time, wifi and
+       battery whenever a full-width layer is pinned against the top edge, and it holds
+       or lags that colour as the page scrolls. With nothing pinned there, Safari
+       frosts the page itself behind the status bar, in step with the scroll. So on
+       touch screens the nav has no background, blur or soft edge and the colour
+       strip is off: the logo and menu sit straight on the page. The open phone menu
+       is unchanged. Checked on Charlesa's iPhone 2026-12-07; a layer touching the
+       top edge brings the stuck dark bar back. */
+    @media (hover: none) and (pointer: coarse) {
+      .nav-tint,
+      nav.nav::before,
+      nav.nav::after { display: none; }
+      nav.nav:not(.is-open) {
+        background: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        pointer-events: none;
+      }
+      nav.nav:not(.is-open) > * { pointer-events: auto; }
+    }
     .nav {
       --nav-rgb: 20, 12, 8;
       background: linear-gradient(180deg, rgba(var(--nav-rgb), 0.62) 0%, rgba(var(--nav-rgb), 0.3) 100%);
